@@ -27,10 +27,12 @@
 - `＋ 추가` 모달에서 사진을 고르면:
   - 키가 있으면 바로 (또는 `✨ AI로 자동 채우기` 버튼으로) **Gemini API** 호출 → 폼의 `제품명`·`일본어 이름`·`영문/메모`·`예상 가격`·`판매처`·`구매 팁` 자동 입력. 확인·수정 후 `추가하기`만 누르면 됨
   - 키가 없으면 "설정에서 Gemini API 키를 넣으면 사진만으로 자동 입력돼요" 안내 + `설정으로 이동` 버튼(그 자리에서 키를 저장하고 닫으면 이어서 분석)
-- 호출 방식: `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=…`
-  - 1순위 `gemini-2.5-flash` + `tools: [{ google_search: {} }]` (그라운딩). `responseMimeType`과 함께 쓰지 않고 프롬프트로 순수 JSON을 요청한 뒤 응답 텍스트에서 `{...}`를 안전하게 추출
-  - 실패 시 폴백: `gemini-2.5-flash-lite`(그라운딩 없음, `responseMimeType: application/json` + 스키마) → `gemini-2.5-flash`(그라운딩 없음, JSON 스키마)
-  - 키 오류(400·401) · 권한(403) · 할당량/요청 초과(429)는 폴백 없이 바로 한국어 안내
+- 호출 방식 (v1.1.0-r2):
+  - 먼저 `GET https://generativelanguage.googleapis.com/v1beta/models?key=…` 로 **이 키가 쓸 수 있는 모델 목록**을 조회 (`supportedGenerationMethods`에 `generateContent`가 있는 `gemini-*`만, 키별 세션 내 캐시). 2026-12 기준 새 Google AI Studio 키에서는 `gemini-2.5-flash`가 404(`no longer available to new users`)로 막혀 있어 고정 모델명을 쓰지 않는다
+  - 후보 순서: `gemini-3.5-flash` → `gemini-3-flash` → `gemini-3.5-flash-lite` → `gemini-flash-latest` → `gemini-flash-lite-latest` → `gemini-2.5-flash` → `gemini-2.5-flash-lite` → `gemini-2.0-flash` 중 목록에 있는 것(+ 그 밖의 generateContent 가능 `gemini-*`는 뒤에). 목록 조회가 실패하면 이 우선순위 리스트 전체를 후보로 쓴다
+  - 후보마다 `tools: [{ google_search: {} }]`(그라운딩)로 먼저 호출 → 실패 시 같은 모델을 그라운딩 없이(`responseMimeType: application/json` + 스키마) 호출. 그라운딩 요청은 `responseMimeType`과 함께 쓰지 않고 프롬프트로 순수 JSON을 요청한 뒤 응답 텍스트에서 `{...}`를 안전하게 추출
+  - 404(모델 없음·새 키 차단)면 응답문의 대체 모델 힌트(`models/(gemini-[a-z0-9.-]+)`)를 꺼내 **그 모델을 다음 차례로 즉시 시도**한 뒤, 나머지 후보로 순차 폴백
+  - 키 오류(400·401) · 권한(403) · 할당량/요청 초과(429)는 폴백 없이 바로 한국어 안내. 오류 문구 끝에는 진단용 짧은 코드가 붙는다 — 예: `(429 · gemini-3.5-flash)`
 - 응답 JSON 필드: `name`(한국어 공식 제품명) · `nameJa`(일본어 공식 제품명) · `sub`(영문/용량) · `price`(`¥645`) · `cat`(`kaldi|donki|drug|conv|etc`) · `tip`(구매 팁 한 줄, 없으면 `""`)
 
 ## 데이터 구조
@@ -53,4 +55,4 @@
 ## 파일
 
 - `index.html` — 앱 본체(HTML+CSS+JS 한 파일)
-- `manifest.webmanifest`, `sw.js` (캐시 `japan-shopping-v1.1.0-r1`), 아이콘 4종, `fonts/`, `assets/items/`
+- `manifest.webmanifest`, `sw.js` (캐시 `japan-shopping-v1.1.0-r2`), 아이콘 4종, `fonts/`, `assets/items/`

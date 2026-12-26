@@ -4,8 +4,9 @@
    v1.0.0-r1 — 첫 배포: 2안 트래블 컬러 섹션 체크리스트 · 칼디 초콜릿크림 첫 항목
    v1.0.0-r2 — 일본어 공식 명칭(nameJa) 필드 추가: 카드·상세·사진 모달에 일본어 표기, 첫 항목 정확한 명칭(스위츠 & 캔디 초콜릿 크림즈)
    v1.0.0-r3 — 지점 칩 → 구글 지도 검색 링크(일본어 공식 매장명), 판매처별 '주변 검색' 칩 추가
-   v1.1.0-r1 — ⚙️ 설정(Gemini API 키) 모달 · 사진 자동 분석 '✨ AI로 자동 채우기'(gemini-2.5-flash + Google 검색 그라운딩) · 구매 팁(tip) 필드 */
-const CACHE = 'japan-shopping-v1.1.0-r1';
+   v1.1.0-r1 — ⚙️ 설정(Gemini API 키) 모달 · 사진 자동 분석 '✨ AI로 자동 채우기'(gemini-2.5-flash + Google 검색 그라운딩) · 구매 팁(tip) 필드
+   v1.1.0-r2 — Gemini 새 키 404 수정: /v1beta/models 로 이 키가 쓸 수 있는 모델 목록을 조회해 우선순위(3.5 Flash → …) 모델 선택 · 404 대체 모델 힌트 폴백 */
+const CACHE = 'japan-shopping-v1.1.0-r2';
 const ASSETS = [
   './',
   './index.html',

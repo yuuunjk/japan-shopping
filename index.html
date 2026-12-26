@@ -980,9 +980,21 @@ function onDeleteClick(){
 }
 
 /* ───────────────────────── Gemini AI · 사진 자동 입력 ─────────────────────────
-   사진을 Gemini(2.5 Flash + Google 검색 그라운딩)에 보내 제품명·일본어명·가격·판매처·팁을 JSON으로 받아 폼에 채운다.
-   키는 사용자가 ⚙️ 설정에서 넣은 자기 키(localStorage)만 쓴다. */
-const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+   사진을 Gemini(이 키가 쓸 수 있는 모델 + Google 검색 그라운딩)에 보내 제품명·일본어명·가격·판매처·팁을 JSON으로 받아 폼에 채운다.
+   키는 사용자가 ⚙️ 설정에서 넣은 자기 키(localStorage)만 쓴다.
+   2026-12 기준 새 Google AI Studio 키에서는 gemini-2.5-flash 가 404("no longer available to new users")로 막혀 있어,
+   GET /v1beta/models 로 이 키가 쓸 수 있는 모델 목록을 먼저 조회해 우선순위대로 고르고,
+   404 응답이 알려 주는 대체 모델(models/gemini-…)도 다음 차례로 바로 시도한다. */
+const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta';
+const GEMINI_BASE = GEMINI_API + '/models/';
+/* 목록을 못 받아도 이 순서로 시도한다 — 앞일수록 우선 */
+const GEMINI_MODEL_PREF = [
+  'gemini-3.5-flash', 'gemini-3-flash', 'gemini-3.5-flash-lite',
+  'gemini-flash-latest', 'gemini-flash-lite-latest',
+  'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'
+];
+const gemModelCache = {};   // 키별 사용 가능 후보 배열 (세션 내 메모리 캐시 — 성공한 목록만)
+const gemModelPending = {}; // 같은 키로 목록 조회가 겹치지 않게
 const AI_SCHEMA = {
   type: 'OBJECT',
   properties: {
@@ -1080,6 +1092,7 @@ function aiRequest(spec, parts, key, signal){
         const m = (j && j.error && j.error.message) || '';
         const err = new Error(m || ('HTTP ' + res.status));
         err.status = res.status;
+        err.model = spec.model;
         err.apiMsg = m;
         let reason = '';
         const details = (j && j.error && j.error.details) || [];
@@ -1101,21 +1114,101 @@ function isFatalAiError(e){
   return false;
 }
 
+/* 사용자 문구 뒤에 붙이는 진단용 짧은 코드 — 예: (404 · gemini-2.5-flash) */
+function aiErrDebug(e){
+  if(!e) return '';
+  const bits = [];
+  if(e.status) bits.push(String(e.status));
+  if(e.model) bits.push(String(e.model));
+  if(!bits.length && e.code && e.code !== 'unreadable') bits.push(String(e.code));
+  return bits.length ? ' (' + bits.join(' · ') + ')' : '';
+}
+
 function aiErrText(e){
   const st = e && e.status;
   const raw = String((e && (e.apiMsg || e.message)) || '');
   const reason = String((e && e.apiReason) || '');
   if(e && e.name === 'AbortError') return '';
   if(e && e.code === 'unreadable') return '사진에서 제품 정보를 찾지 못했어요. 다른 사진으로 다시 해 보세요.';
-  if(!st) return '인터넷 연결을 확인하고 다시 해 보세요.';
-  if((st === 400 || st === 401) && /api.?key|API_KEY/i.test(raw + ' ' + reason)) return 'API 키가 올바르지 않아요. ⚙️ 설정에서 키를 다시 확인해 주세요.';
-  if(st === 401) return 'API 키가 올바르지 않아요. ⚙️ 설정에서 키를 다시 확인해 주세요.';
-  if(st === 403) return '이 키로는 Gemini를 쓸 수 없어요. Google AI Studio에서 API 사용 설정을 확인해 주세요.';
-  if(st === 429) return /quota|exceed|billing/i.test(raw + ' ' + reason) ? '무료 사용 한도를 넘었어요. 잠시 뒤 또는 내일 다시 시도해 주세요.' : '요청이 너무 잦아요. 잠시 뒤 다시 해 보세요.';
-  if(st === 400 && /location is not supported|country/i.test(raw + ' ' + reason)) return '이 지역에서는 이 키로 Gemini를 쓸 수 없어요.';
-  if(st === 404) return '사진 읽기 모델을 찾지 못했어요. 잠시 뒤 다시 해 보세요.';
-  if(st >= 500) return 'Google 쪽이 잠시 응답하지 않아요. 조금 뒤 다시 해 보세요.';
-  return '사진을 읽지 못했어요. 잠시 뒤 다시 해 보세요.';
+  let msg = '사진을 읽지 못했어요. 잠시 뒤 다시 해 보세요.';
+  if(!st) msg = '인터넷 연결을 확인하고 다시 해 보세요.';
+  else if((st === 400 || st === 401) && /api.?key|API_KEY/i.test(raw + ' ' + reason)) msg = 'API 키가 올바르지 않아요. ⚙️ 설정에서 키를 다시 확인해 주세요.';
+  else if(st === 401) msg = 'API 키가 올바르지 않아요. ⚙️ 설정에서 키를 다시 확인해 주세요.';
+  else if(st === 403) msg = '이 키로는 Gemini를 쓸 수 없어요. Google AI Studio에서 API 사용 설정을 확인해 주세요.';
+  else if(st === 429) msg = /quota|exceed|billing/i.test(raw + ' ' + reason) ? '무료 사용 한도를 넘었어요. 잠시 뒤 또는 내일 다시 시도해 주세요.' : '요청이 너무 잦아요. 잠시 뒤 다시 해 보세요.';
+  else if(st === 400 && /location is not supported|country/i.test(raw + ' ' + reason)) msg = '이 지역에서는 이 키로 Gemini를 쓸 수 없어요.';
+  else if(st === 404) msg = '사진 읽기 모델을 찾지 못했어요. 잠시 뒤 다시 해 보세요.';
+  else if(st >= 500) msg = 'Google 쪽이 잠시 응답하지 않아요. 조금 뒤 다시 해 보세요.';
+  return msg + aiErrDebug(e);
+}
+
+/* 이 모델을 지금 키로 쓸 수 없다(404·모델 없음/차단) → 같은 모델의 그라운딩 없는 재시도는 건너뛴다 */
+function isModelUnsupported(e){
+  if(!e || !e.status) return false;
+  if(e.status === 404) return true;
+  const raw = String(e.apiMsg || '') + ' ' + String(e.apiReason || '');
+  return e.status === 400 && /not found|no longer available|not available to new users|deprecated|does not exist|is not supported for generatecontent/i.test(raw);
+}
+
+/* 404 응답문에서 'use models/gemini-3.5-flash' 처럼 알려 주는 대체 모델 이름을 꺼낸다 */
+function geminiHintModel(msg, current){
+  const hits = String(msg || '').match(/models\/(gemini-[a-z0-9.-]+)/gi) || [];
+  const cur = String(current || '').toLowerCase();
+  for(let i = 0; i < hits.length; i++){
+    const n = hits[i].replace(/^models\//i, '').replace(/[.-]+$/, '').toLowerCase();
+    if(n && n !== cur) return n;
+  }
+  return '';
+}
+
+/* 이 키로 generateContent 가 되는 gemini-* 모델을 우선순위대로 돌려준다.
+   GET /v1beta/models (생성 토큰은 쓰지 않음) · 성공한 목록은 키별로 세션 내 캐시,
+   조회가 실패하면 미리 정한 우선순위 리스트 전체를 후보로 쓴다. */
+function fetchAvailableGeminiModels(key, signal){
+  const k = String(key || '');
+  if(!k) return Promise.resolve(GEMINI_MODEL_PREF.slice());
+  if(gemModelCache[k]) return Promise.resolve(gemModelCache[k].slice());
+  if(gemModelPending[k]) return gemModelPending[k];
+  const p = (async () => {
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    let timedOut = false;
+    const timer = setTimeout(() => { timedOut = true; if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, 8000);
+    const onAbort = () => { if(ctrl){ try{ ctrl.abort(); }catch(e){} } };
+    if(signal){
+      if(signal.aborted) onAbort();
+      else signal.addEventListener('abort', onAbort, { once: true });
+    }
+    let avail = [];
+    try{
+      const res = await fetch(GEMINI_API + '/models?key=' + encodeURIComponent(k) + '&pageSize=200', ctrl ? { signal: ctrl.signal } : undefined);
+      if(res && res.ok){
+        const j = await res.json();
+        const list = Array.isArray(j && j.models) ? j.models : [];
+        list.forEach(m => {
+          const n = String((m && m.name) || '').split('/').pop();
+          const methods = (m && m.supportedGenerationMethods) || [];
+          if(n && n.indexOf('gemini') === 0 && methods.indexOf('generateContent') >= 0 && avail.indexOf(n) < 0) avail.push(n);
+        });
+      }
+    }catch(e){
+      if(signal && signal.aborted && !timedOut) throw e;   /* 사용자가 취소한 경우에만 그대로 중단 */
+      avail = [];
+    }finally{
+      clearTimeout(timer);
+      if(signal) signal.removeEventListener('abort', onAbort);
+      if(gemModelPending[k] === p) delete gemModelPending[k];
+    }
+    let cands = GEMINI_MODEL_PREF.filter(m => avail.indexOf(m) >= 0);
+    avail.slice().sort().forEach(m => {
+      if(GEMINI_MODEL_PREF.indexOf(m) < 0 && !/tts|image|embedding|audio|native|live/i.test(m) && cands.indexOf(m) < 0) cands.push(m);
+    });
+    if(!cands.length) cands = GEMINI_MODEL_PREF.slice();   /* 목록 조회 실패·후보 없음 → 우선순위 리스트 전체 */
+    else gemModelCache[k] = cands;                          /* 성공한 목록만 세션 캐시 */
+    return cands;
+  })();
+  gemModelPending[k] = p;
+  p.catch(() => { if(gemModelPending[k] === p) delete gemModelPending[k]; });
+  return p;
 }
 
 async function geminiFromPhoto(dataURL, key, signal){
@@ -1124,23 +1217,42 @@ async function geminiFromPhoto(dataURL, key, signal){
   if(!b64) throw aiMakeErr('unreadable');
   const mime = (s.match(/^data:(image\/[a-z0-9.+-]+);/i) || [])[1] || 'image/jpeg';
   const parts = [{ text: AI_PROMPT }, { inline_data: { mime_type: mime, data: b64 } }];
-  /* 1순위: 2.5 Flash + 구글 검색 그라운딩 → 실패 시 Flash-Lite(그라운딩 없음, JSON 스키마) → Flash(그라운딩 없음) */
-  const attempts = [
-    { model: 'gemini-2.5-flash', grounded: true },
-    { model: 'gemini-2.5-flash-lite', grounded: false },
-    { model: 'gemini-2.5-flash', grounded: false }
-  ];
+  /* 1) 이 키가 쓸 수 있는 모델 목록 → 우선순위 후보 배열 (목록 조회 실패 시 우선순위 리스트 전체) */
+  let cands = GEMINI_MODEL_PREF.slice();
+  try{
+    const list = await fetchAvailableGeminiModels(key, signal);
+    if(list && list.length) cands = list.slice(0, 8);
+  }catch(e){
+    if(e && e.name === 'AbortError') throw e;
+  }
+  /* 2) 후보를 순서대로: 모델마다 그라운딩 포함 → 미포함(JSON 스키마).
+        404(모델 없음·새 키 차단)면 응답이 알려 주는 대체 모델(models/gemini-…)을 다음 차례로 끼워 넣고,
+        같은 모델의 그라운딩 없는 재시도는 건너뛴다. */
+  const tried = Object.create(null);
+  const hintQueue = [];
   let lastErr = null;
-  for(let i = 0; i < attempts.length; i++){
-    try{
-      const j = await aiRequest(attempts[i], parts, key, signal);
-      const obj = extractJsonObject(gemText(j));
-      if(obj) return obj;
-      lastErr = aiMakeErr('unreadable');
-    }catch(e){
-      if(e && e.name === 'AbortError') throw e;
-      if(isFatalAiError(e)) throw e;
-      lastErr = e;
+  let guard = 0;
+  while((cands.length || hintQueue.length) && guard < 20){
+    guard++;
+    const model = hintQueue.length ? hintQueue.shift() : cands.shift();
+    if(!model || tried[model]) continue;
+    tried[model] = true;
+    for(const grounded of [true, false]){
+      try{
+        const j = await aiRequest({ model: model, grounded: grounded }, parts, key, signal);
+        const obj = extractJsonObject(gemText(j));
+        if(obj) return obj;
+        lastErr = aiMakeErr('unreadable');
+      }catch(e){
+        if(e && e.name === 'AbortError') throw e;
+        if(isFatalAiError(e)) throw e;
+        lastErr = e;
+        if(isModelUnsupported(e)){
+          const hint = geminiHintModel(e.apiMsg || e.message, model);
+          if(hint && !tried[hint] && hintQueue.indexOf(hint) < 0) hintQueue.unshift(hint);
+          break;
+        }
+      }
     }
   }
   throw lastErr || aiMakeErr('unreadable');
