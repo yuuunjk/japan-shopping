@@ -101,8 +101,9 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .list{list-style:none}
 .item{display:block;padding:9px 1px 10px;margin-top:6px;border-top:1px dashed var(--edge)}
 .it-main{display:flex;align-items:center;gap:8px}
-.it-tip{display:flex;align-items:flex-start;gap:4px;margin:5px 0 0 35px;padding:3px 8px;border-radius:8px;background:var(--tint);font-size:11px;line-height:1.45;font-weight:700;color:var(--deep);width:fit-content;max-width:calc(100% - 35px);word-break:keep-all;overflow-wrap:anywhere}
-.it-tip .emoji{font-size:11px;line-height:1.45;flex:0 0 auto}
+.it-tip{display:flex;align-items:flex-start;gap:4px;margin:5px 0 0 35px;padding:5px 9px;border-radius:8px;background:var(--tint);font-size:11px;line-height:1.5;font-weight:700;color:var(--deep);width:fit-content;max-width:calc(100% - 35px);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.it-tip > span:last-child{min-width:0;white-space:pre-wrap}
+.it-tip .emoji{font-size:11px;line-height:1.5;flex:0 0 auto}
 .item.done .it-tip{opacity:.55}
 .chk{position:relative;width:27px;height:27px;border-radius:50%;border:2px solid #C3D1CD;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background .16s,border-color .16s;padding:0}
 .chk::after{content:'';position:absolute;inset:-8px}
@@ -207,9 +208,11 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .set-hint{margin-top:9px;font-size:10.5px;color:var(--mut);line-height:1.55}
 .set-hint a{color:var(--pri-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .set-wrap{z-index:55}
-.d-tip{display:flex;align-items:flex-start;gap:5px;margin-top:10px;padding:7px 10px;border-radius:10px;background:var(--pri-tint);border:1px solid var(--pri-edge);font-size:11.5px;font-weight:700;line-height:1.45;color:var(--pri-deep);word-break:keep-all;overflow-wrap:anywhere}
-.d-tip .emoji{font-size:11.5px;line-height:1.45;flex:0 0 auto}
+.d-tip{display:flex;align-items:flex-start;gap:5px;margin-top:10px;padding:7px 10px;border-radius:10px;background:var(--pri-tint);border:1px solid var(--pri-edge);font-size:11.5px;font-weight:700;line-height:1.5;color:var(--pri-deep);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.d-tip > span:last-child{min-width:0;white-space:pre-wrap}
+.d-tip .emoji{font-size:11.5px;line-height:1.5;flex:0 0 auto}
 .fld textarea{height:auto;min-height:66px;padding:10px 12px;line-height:1.45;resize:none;display:block}
+#f-tip{min-height:66px;max-height:160px;line-height:1.45;overflow-y:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
 .fld input:focus,.fld textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(28,124,111,.14)}
 .fld input::placeholder,.fld textarea::placeholder{color:#A9B0AC;font-weight:500}
 
@@ -324,7 +327,7 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
       <label class="fld"><span class="lab">영문/메모 <i class="opt">선택</i></span><input type="text" id="f-sub" placeholder="예: Black Thunder Mini · 30 pcs" autocomplete="off" enterkeyhint="next"></label>
       <label class="fld"><span class="lab">예상 가격 <i class="opt">선택</i></span><input type="text" id="f-price" inputmode="numeric" placeholder="예: 645 (¥로 바꿔 표시해요)" autocomplete="off" enterkeyhint="done"></label>
       <div class="fld"><span class="lab">판매처 <i class="req">필수</i></span><div class="catchips" id="catchips"></div></div>
-      <label class="fld"><span class="lab">구매 팁 <i class="opt">선택</i></span><input type="text" id="f-tip" placeholder="예: 칼디가 돈키호테보다 조금 저렴해요" autocomplete="off" enterkeyhint="done"></label>
+      <label class="fld"><span class="lab">구매 팁 <i class="opt">선택</i></span><textarea id="f-tip" rows="2" placeholder="예: 칼디가 돈키호테보다 조금 저렴해요" enterkeyhint="done"></textarea></label>
     </div>
 
     <!-- default item: info + memo -->
@@ -482,7 +485,7 @@ const NEARBY = {
 
 /* 공식 목록 — 새 캡처를 받으면 여기에 항목을 추가해 배포한다.
    name = 한국어 정확한 명칭 · nameJa = 일본어 공식 명칭(매장에서 찾기용) · sub = 영문/용량
-   tip = 확인된 구매 팁 한 줄(선택, 없으면 생략)
+   tip = 확인된 구매 팁 — 여러 줄 가능(\n 줄바꿈 보존, 선택, 없으면 생략)
    체크·메모는 id 기준으로 localStorage에 따로 저장되므로 목록이 늘어도 기존 상태는 그대로 남는다. */
 const DEFAULT_ITEMS = [
   {
@@ -761,6 +764,19 @@ function updatePhotoPrev(){
   refreshAiBox();
 }
 
+/* 구매 팁(#f-tip) 높이를 내용에 맞춰 자동 조절 — 최소 66px, 최대 160px(그 이상은 칸 안 스크롤) */
+function autoResize(el){
+  if(!el) return;
+  const MIN = 66, MAX = 160;
+  el.style.height = 'auto';
+  const cs = getComputedStyle(el);
+  const bw = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+  const full = el.scrollHeight + (cs.boxSizing === 'border-box' ? bw : 0);
+  el.style.height = Math.max(MIN, Math.min(MAX, full)) + 'px';
+  el.style.overflowY = full > MAX ? 'auto' : 'hidden';
+}
+function autoResizeTip(){ autoResize(document.getElementById('f-tip')); }
+
 function resetDelBtn(){
   delArmedAt = 0;
   const b = document.getElementById('btn-del');
@@ -794,6 +810,7 @@ function openSheet(mode, id){
     document.getElementById('f-sub').value = '';
     document.getElementById('f-price').value = '';
     document.getElementById('f-tip').value = '';
+    autoResizeTip();
     updatePhotoPrev();
     renderCatchips();
     bdForm.hidden = false; bdMemo.hidden = true;
@@ -807,6 +824,7 @@ function openSheet(mode, id){
     document.getElementById('f-sub').value = item.sub || '';
     document.getElementById('f-price').value = item.price || '';
     document.getElementById('f-tip').value = item.tip || '';
+    autoResizeTip();
     formPhoto = item.img || '';
     updatePhotoPrev();
     renderCatchips();
@@ -843,6 +861,7 @@ function openSheet(mode, id){
 
   sheetEl.hidden = false;
   syncScrollLock();
+  autoResizeTip();
   const scroller = sheetEl.querySelector('.sheet');
   if(scroller) scroller.scrollTop = 0;
 }
@@ -1001,21 +1020,21 @@ const AI_SCHEMA = {
   type: 'OBJECT',
   properties: {
     name:{type:'STRING'}, nameJa:{type:'STRING'}, sub:{type:'STRING'},
-    price:{type:'STRING'}, cat:{type:'STRING'}, tip:{type:'STRING'}
+    price:{type:'STRING'}, cat:{type:'STRING'}, tip:{type:'STRING', description:'구매 팁 — 짧은 1~3줄, 줄바꿈(\\n) 허용'}
   }
 };
 const AI_PROMPT = [
   '너는 일본 여행 쇼핑을 돕는 도우미야. 사진은 일본 매장 진열대·상품 패키지·가격표·캡처 중 하나야.',
   '사진 속 글자(제품명·패키지·가격표)를 읽고, 필요하면 구글 검색으로 일본 공식 제품명·가격·판매처를 확인해서 아래 JSON 객체 하나만 출력해.',
   '설명·인사·마크다운 없이 { 로 시작해서 } 로 끝내.',
-  '{"name":"한국어 공식 제품명","nameJa":"일본어 공식 제품명","sub":"영문명 또는 용량·수량 요약","price":"¥000","cat":"kaldi|donki|drug|conv|etc","tip":"확인된 구매 팁 한 줄"}',
+  '{"name":"한국어 공식 제품명","nameJa":"일본어 공식 제품명","sub":"영문명 또는 용량·수량 요약","price":"¥000","cat":"kaldi|donki|drug|conv|etc","tip":"확인된 구매 팁 (짧은 1~3줄)"}',
   '규칙:',
   '- name: 정확한 한국어 공식 제품명 (예: "스위츠 & 캔디 초콜릿 크림즈 (바닐라)")',
   '- nameJa: 정확한 일본어 공식 제품명',
   '- sub: 영문명 / 용량·수량 요약 (예: "Belgian Chocolate Creams Vanilla · 100g")',
   '- price: 일본 판매 가격 (예: "¥645"). 확실하지 않으면 빈 문자열 ""',
   '- cat: 이 제품을 사기 좋은 판매처 하나만 — kaldi(칼디) | donki(돈키호테) | drug(드럭스토어) | conv(편의점) | etc(기타)',
-  '- tip: 검색·사진에서 확인된 구매 팁 한 줄 (판매처 가격 비교, 구매 수량 제한, 보관법 등). 없으면 ""',
+  '- tip: 검색·사진에서 확인된 구매 팁 (판매처 가격 비교, 구매 수량 제한, 보관법 등). 길면 짧은 1~3줄로 나눠 쓰고 줄바꿈은 \\n 으로 넣어. 없으면 ""',
   '- 사진이나 검색으로 확실하지 않은 값은 지어내지 말고 빈 문자열 ""로 둬.'
 ].join('\n');
 
@@ -1270,7 +1289,8 @@ function applyAiResult(o){
   const nameJa = aiStr(o.nameJa).replace(/\s+/g, ' ').slice(0, 140);
   const sub = aiStr(o.sub).replace(/\s+/g, ' ').slice(0, 120);
   const price = normPrice(aiStr(o.price).slice(0, 40));
-  const tip = aiStr(o.tip).replace(/\s+/g, ' ').slice(0, 140);
+  /* 구매 팁: 줄바꿈은 살리고 한 줄 안의 공백·빈 줄만 정리, 최대 240자 */
+  const tip = aiStr(o.tip).replace(/\r\n?/g, '\n').split('\n').map(s => s.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n').slice(0, 240);
   let cat = aiStr(o.cat).toLowerCase();
   if(cat === 'konbini' || cat === 'convenience' || cat === 'convenience store') cat = 'conv';
   if(cat === 'don_quijote' || cat === 'don quijote' || cat === 'donkiho-te' || cat === 'don quixote') cat = 'donki';
@@ -1281,6 +1301,7 @@ function applyAiResult(o){
     if(!v) return;
     const el = document.getElementById(id);
     el.value = v;
+    if(el.tagName === 'TEXTAREA') autoResize(el);
     el.classList.remove('ai-flash');
     void el.offsetWidth;
     el.classList.add('ai-flash');
@@ -1551,6 +1572,8 @@ document.getElementById('f-photo').addEventListener('change', async (e) => {
     showErr('사진을 불러오지 못했어요. 다른 사진으로 다시 해 보세요.');
   }
 });
+
+document.getElementById('f-tip').addEventListener('input', autoResizeTip);
 
 document.getElementById('f-key').addEventListener('keydown', (e) => {
   if(e.key === 'Enter'){ e.preventDefault(); saveKey(); }

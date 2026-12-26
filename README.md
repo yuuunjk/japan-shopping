@@ -15,7 +15,7 @@
   - `🗺️ 칼디 주변` 같은 **주변 검색** 칩: 지금 고른 도시(도쿄/후쿠오카)에서 그 판매처 매장을 구글 지도로 바로 검색
   - 물건이 없는 섹션은 처음에 접혀 있고, 물건이 있는 섹션은 펼쳐져 열림
 - 항목 행: 구매 체크(원) · 썸네일(탭하면 사진 크게 보기) · 제품명(한국어 정확한 명칭)/일본어 공식 명칭/영문·용량/내 메모 · 가격
-  - 구매 팁(`tip`)이 있으면 항목 아래 작은 `💡 ...` 한 줄로 보이고, 상세 시트에도 보임
+  - 구매 팁(`tip`)이 있으면 항목 아래 작은 `💡 ...` 박스로 보이고(줄바꿈한 여러 줄 그대로 표시), 상세 시트에도 보임
 - `＋ 추가`(우측 하단): 사진 · 제품명 · 일본어 이름(선택) · 영문/메모 · 예상 가격 · 판매처 · 구매 팁(선택) · 갤러리 사진(자동 리사이즈)
 - 항목 이름을 탭하면 상세 시트: 기본 항목은 정보 + `내 메모`, 직접 추가한 항목은 수정·삭제
 
@@ -26,15 +26,16 @@
   - 키 발급 링크: https://aistudio.google.com/apikey
 - `＋ 추가` 모달에서 사진을 고르면:
   - 키가 있으면 바로 (또는 `✨ AI로 자동 채우기` 버튼으로) **Gemini API** 호출 → 폼의 `제품명`·`일본어 이름`·`영문/메모`·`예상 가격`·`판매처`·`구매 팁` 자동 입력. 확인·수정 후 `추가하기`만 누르면 됨
+  - 구매 팁 입력칸은 여러 줄 `textarea` — 내용 양에 따라 높이가 자동으로 늘고(최소 66px·최대 160px, 그 이상은 칸 안 스크롤), AI가 채운 팁은 빈 줄·앞뒤 공백만 정리하고 줄바꿈 그대로(최대 240자) 넣는다
   - 키가 없으면 "설정에서 Gemini API 키를 넣으면 사진만으로 자동 입력돼요" 안내 + `설정으로 이동` 버튼(그 자리에서 키를 저장하고 닫으면 이어서 분석)
-- 호출 방식 (v1.1.0-r3):
+- 호출 방식 (v1.1.0-r4):
   - 먼저 `GET https://generativelanguage.googleapis.com/v1beta/models?key=…` 로 **이 키가 쓸 수 있는 모델 목록**을 조회 (`supportedGenerationMethods`에 `generateContent`가 있는 `gemini-*`만, 키별 세션 내 캐시). 2026-12 기준 새 Google AI Studio 키에서는 `gemini-2.5-flash`가 404(`no longer available to new users`)로 막혀 있어 고정 모델명을 쓰지 않는다
   - 후보 순서: `gemini-3.5-flash` → `gemini-3-flash` → `gemini-3.5-flash-lite` → `gemini-flash-latest` → `gemini-flash-lite-latest` → `gemini-2.5-flash` → `gemini-2.5-flash-lite` → `gemini-2.0-flash` 중 목록에 있는 것(+ 그 밖의 generateContent 가능 `gemini-*`는 뒤에). 목록 조회가 실패하면 이 우선순위 리스트 전체를 후보로 쓴다
   - 후보마다 `tools: [{ google_search: {} }]`(그라운딩)로 먼저 호출 → 실패 시 같은 모델을 그라운딩 없이(`responseMimeType: application/json` + 스키마) 호출. 그라운딩 요청은 `responseMimeType`과 함께 쓰지 않고 프롬프트로 순수 JSON을 요청한 뒤 응답 텍스트에서 `{...}`를 안전하게 추출
   - 404(모델 없음·새 키 차단)면 응답문의 대체 모델 힌트(`models/(gemini-[a-z0-9.-]+)`)를 꺼내 **그 모델을 다음 차례로 즉시 시도**한 뒤, 나머지 후보로 순차 폴백
   - **429(무료 사용 한도) 폴백**: 그라운딩 호출이 429면 같은 모델을 그라운딩 없이 다시 시도하고, 그것도 429면 다음 후보 모델(`flash-lite` 계열 포함)로 계속 넘어간다. 모든 후보가 전부 429(또는 실패)일 때만 마지막 429 안내를 띄운다
   - 키 오류(400·401) · 권한(403)만 폴백 없이 바로 한국어 안내. 오류 문구 끝에는 진단용 짧은 코드가 붙는다 — 예: `(429 · gemini-2.0-flash)`
-- 응답 JSON 필드: `name`(한국어 공식 제품명) · `nameJa`(일본어 공식 제품명) · `sub`(영문/용량) · `price`(`¥645`) · `cat`(`kaldi|donki|drug|conv|etc`) · `tip`(구매 팁 한 줄, 없으면 `""`)
+- 응답 JSON 필드: `name`(한국어 공식 제품명) · `nameJa`(일본어 공식 제품명) · `sub`(영문/용량) · `price`(`¥645`) · `cat`(`kaldi|donki|drug|conv|etc`) · `tip`(구매 팁 — 짧은 1~3줄, `\n` 줄바꿈 허용, 없으면 `""`)
 
 ## 데이터 구조
 
@@ -56,4 +57,4 @@
 ## 파일
 
 - `index.html` — 앱 본체(HTML+CSS+JS 한 파일)
-- `manifest.webmanifest`, `sw.js` (캐시 `japan-shopping-v1.1.0-r3`), 아이콘 4종, `fonts/`, `assets/items/`
+- `manifest.webmanifest`, `sw.js` (캐시 `japan-shopping-v1.1.0-r4`), 아이콘 4종, `fonts/`, `assets/items/`
