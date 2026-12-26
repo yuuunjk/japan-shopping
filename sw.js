@@ -1,0 +1,71 @@
+/* 일본 쇼핑 리스트 · japan-shopping v1.0.0
+   앱 껍데기(HTML·폰트·아이콘·기본 제품 사진)는 캐시하고, 화면(navigation)은 항상 네트워크를 먼저 본다.
+   → 새 목록을 올리면 다음에 열 때 바로 반영되고, 오프라인에서는 마지막 화면이 열린다.
+   v1.0.0-r1 — 첫 배포: 2안 트래블 컬러 섹션 체크리스트 · 칼디 초콜릿크림 첫 항목 */
+const CACHE = 'japan-shopping-v1.0.0-r1';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-192.png?v=1',
+  './icon-512.png?v=1',
+  './icon-maskable-512.png?v=1',
+  './apple-touch-icon.png?v=1',
+  './fonts/BusanDandiL.woff2',
+  './fonts/BusanDandiM.woff2',
+  './fonts/BusanDandiB.woff2',
+  './assets/items/kaldi-chocolate-creams.jpg',
+  './assets/items/kaldi-chocolate-creams-thumb.jpg'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => c.addAll(ASSETS))
+      .then(() => self.skipWaiting())
+      .catch(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(req).then((hit) => {
+      const net = fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => hit);
+      return hit || net;
+    })
+  );
+});
