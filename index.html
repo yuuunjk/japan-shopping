@@ -83,9 +83,14 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 
 .sec-b{padding:8px 11px 0}
 .bchips{display:flex;flex-wrap:wrap;gap:3.5px;align-items:center}
-.bchip{display:inline-flex;align-items:center;gap:2.5px;height:25px;padding:0 6px 0 5px;border-radius:9px;background:var(--tint);border:1px solid var(--edge);color:var(--deep);font-size:10.5px;font-weight:700;line-height:1;white-space:nowrap}
+.bchip{display:inline-flex;align-items:center;gap:2.5px;height:25px;padding:0 6px 0 5px;border-radius:9px;background:var(--tint);border:1px solid var(--edge);color:var(--deep);font-size:10.5px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform .12s}
+.bchip:active{transform:scale(.96)}
+.bchip:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
 .bchip svg{width:8px;height:10.5px;flex:0 0 auto;opacity:.8}
+.bchip svg.ext{width:7px;height:7px;opacity:.6;margin-left:.5px}
 .bchip.more{padding:0 6px;background:#FFFFFF;border-style:dashed;color:var(--c);font-size:10.5px}
+.bchip.nearby{padding:0 6px 0 5px;background:#FFFFFF;border-color:var(--edge);color:var(--c)}
+.bchip.nearby .emoji{font-size:10.5px;line-height:1}
 
 .list{list-style:none}
 .item{display:flex;align-items:center;gap:8px;padding:9px 1px 10px;margin-top:6px;border-top:1px dashed var(--edge)}
@@ -308,7 +313,7 @@ const LS_MEMO    = 'jp_shop_memo_v1';      // { [id]: '메모' } — 내 메모
 const SS_CITY    = 'jp_shop_city_v1';      // 이번 창에서 고른 도시(새로 열면 도쿄부터)
 const SS_OPEN    = 'jp_shop_open_v1';      // 이번 창에서 펼친/접은 섹션
 
-const CITIES = { tokyo:{name:'도쿄', emoji:'🗼'}, fukuoka:{name:'후쿠오카', emoji:'🍜'} };
+const CITIES = { tokyo:{name:'도쿄', ja:'東京', emoji:'🗼'}, fukuoka:{name:'후쿠오카', ja:'福岡', emoji:'🍜'} };
 const CATS = {
   kaldi:{name:'칼디', emoji:'☕'},
   donki:{name:'돈키호테', emoji:'🐧'},
@@ -318,28 +323,76 @@ const CATS = {
 };
 const ORDER = ['kaldi','donki','drug','conv','etc'];
 
-/* 도시별 판매처 주요 지점·층수 (2026-12 웹 검색 기준) */
+/* 도시별 판매처 주요 지점·층수 (2026-12 웹 검색 기준)
+   name = 칩에 보이는 이름 · q = 구글 지도 검색어(일본어 공식 매장명 + 도시) */
 const BRANCHES = {
   kaldi:{
-    tokyo:['신주쿠 루미네1 B2F','시부야 사쿠라스테이지 2F','신바시역 지하 1F'],
-    fukuoka:['하카타 마루이 2F','텐진 지하상가 (동11번가)','마잉 하카타']
+    tokyo:[
+      {name:'신주쿠 루미네1 B2F', q:'カルディコーヒーファーム ルミネ新宿店 東京'},
+      {name:'시부야 사쿠라스테이지 2F', q:'カルディコーヒーファーム 渋谷サクラステージ店 東京'},
+      {name:'신바시역 지하 1F', q:'カルディコーヒーファーム 新橋店 東京'}
+    ],
+    fukuoka:[
+      {name:'하카타 마루이 2F', q:'カルディコーヒーファーム 博多マルイ店 福岡'},
+      {name:'텐진 지하상가 (동11번가)', q:'カルディコーヒーファーム 天神地下街店 福岡'},
+      {name:'마잉 하카타', q:'カルディコーヒーファーム マイング博多店 福岡'}
+    ]
   },
   donki:{
-    tokyo:['메가 시부야 본점 B1–7F','신주쿠 가부키초 B1–4F','긴자본관 1–2F'],
-    fukuoka:['텐진 본점 B1–5F','나카스점 2F (24시간)','텐진 니시도리점']
+    tokyo:[
+      {name:'메가 시부야 본점 B1–7F', q:'MEGAドン・キホーテ 渋谷本店 東京'},
+      {name:'신주쿠 가부키초 B1–4F', q:'ドン・キホーテ 新宿歌舞伎町店 東京'},
+      {name:'긴자본관 1–2F', q:'ドン・キホーテ 銀座本館 東京'}
+    ],
+    fukuoka:[
+      {name:'텐진 본점 B1–5F', q:'ドン・キホーテ 天神本店 福岡'},
+      {name:'나카스점 2F (24시간)', q:'ドン・キホーテ 中洲店 福岡'},
+      {name:'텐진 니시도리점', q:'ドン・キホーテ 天神西通り店 福岡'}
+    ]
   },
   drug:{
-    tokyo:['마츠모토키요시 신주쿠 3초메','마츠모토키요시 신주쿠 남구','마츠모토키요시 신주쿠 가부키초'],
-    fukuoka:['마츠모토키요시 텐진 지하상가','마츠모토키요시 캐널시티 하카타','마츠모토키요시 하카타역 치쿠시구치']
+    tokyo:[
+      {name:'마츠모토키요시 신주쿠 3초메', q:'マツモトキヨシ 新宿三丁目店 東京'},
+      {name:'마츠모토키요시 신주쿠 남구', q:'マツモトキヨシ 新宿南口店 東京'},
+      {name:'마츠모토키요시 신주쿠 가부키초', q:'マツモトキヨシ 新宿歌舞伎町店 東京'}
+    ],
+    fukuoka:[
+      {name:'마츠모토키요시 텐진 지하상가', q:'マツモトキヨシ 天神地下街店 福岡'},
+      {name:'마츠모토키요시 캐널시티 하카타', q:'マツモトキヨシ キャナルシティ博多店 福岡'},
+      {name:'마츠모토키요시 하카타역 치쿠시구치', q:'マツモトキヨシ 博多駅筑紫口店 福岡'}
+    ]
   },
   conv:{
-    tokyo:['세븐일레븐 신주쿠 가부키초점','세븐일레븐 시부야역 동구점','패밀리마트 시부야 미야마스자카시타점'],
-    fukuoka:['세븐일레븐 하카타 나카스 오도리점','세븐일레븐 하카타구청점','세븐일레븐 하카타역 앞 3초메점']
+    tokyo:[
+      {name:'세븐일레븐 신주쿠 가부키초점', q:'セブン-イレブン 新宿東宝ビル店 東京'},
+      {name:'세븐일레븐 시부야역 동구점', q:'セブン-イレブン 渋谷駅東口店 東京'},
+      {name:'패밀리마트 시부야 미야마스자카시타점', q:'ファミリーマート 宮益坂下店 東京'}
+    ],
+    fukuoka:[
+      {name:'세븐일레븐 하카타 나카스 오도리점', q:'セブン-イレブン 博多中洲大通り店 福岡'},
+      {name:'세븐일레븐 하카타구청점', q:'セブン-イレブン 博多区役所前店 福岡'},
+      {name:'세븐일레븐 하카타역 앞 3초메점', q:'セブン-イレブン 博多駅前3丁目店 福岡'}
+    ]
   },
   etc:{
-    tokyo:['도쿄역 그란스타 1F','하네다공항 제3터미널 2F'],
-    fukuoka:['JR 하카타시티 아뮤플라자','후쿠오카공항 국제선 터미널 3F']
+    tokyo:[
+      {name:'도쿄역 그란스타 1F', q:'グランスタ東京 東京駅'},
+      {name:'하네다공항 제3터미널 2F', q:'羽田空港 第3ターミナル'}
+    ],
+    fukuoka:[
+      {name:'JR 하카타시티 아뮤플라자', q:'アミュプラザ博多 福岡'},
+      {name:'후쿠오카공항 국제선 터미널 3F', q:'福岡空港 国際線ターミナル'}
+    ]
   }
+};
+
+/* 판매처별 '주변 검색' — 현재 도시 이름을 붙여 구글 지도에서 가까운 매장을 찾는다 */
+const NEARBY = {
+  kaldi:{label:'칼디 주변', q:'カルディコーヒーファーム'},
+  donki:{label:'돈키호테 주변', q:'ドン・キホーテ'},
+  drug:{label:'드럭스토어 주변', q:'マツモトキヨシ'},
+  conv:{label:'편의점 주변', q:'コンビニ'},
+  etc:{label:'기념품 주변', q:'お土産'}
 };
 
 /* 공식 목록 — 새 캡처를 받으면 여기에 항목을 추가해 배포한다.
@@ -401,7 +454,9 @@ function isDefaultItem(id){ return DEFAULT_ITEMS.some(i => i.id === id); }
 
 /* ───────────────────────── 렌더 ───────────────────────── */
 const CHECK_SVG = '<svg viewBox="0 0 14 14" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 7.4l2.9 2.8 5.9-6.2"/></svg>';
-const PIN_SVG = '<svg viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 1.2C2.9 1.2 1.4 2.8 1.4 4.8c0 2.6 3.6 6 3.6 6s3.6-3.4 3.6-6c0-2-1.5-3.6-3.6-3.6z"/><circle cx="5" cy="4.8" r="1.1" fill="currentColor" stroke="none"/></svg>';
+const PIN_SVG = '<svg viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 1.2C2.9 1.2 1.4 2.8 1.4 4.8c0 2.6 3.6 6 3.6 6s3.6-3.4 3.6-6c0-2-1.5-3.6-3.6-3.6z"/><circle cx="5" cy="4.8" r="1.1" fill="currentColor" stroke="none"/></svg>';
+const EXT_SVG = '<svg class="ext" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 7.6l5.2-5.2M4 2.5h3.5V6"/></svg>';
+function mapUrl(q){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
 
 function esc(s){
   return String(s == null ? '' : s)
@@ -464,11 +519,16 @@ function renderSection(cat){
   const cntTxt = items.length ? (doneCat + '/' + items.length) : '0';
   const meta = CITIES[state.city].name + ' ' + branches.length + '곳' + (c.note ? ' · ' + c.note : '');
 
-  let chips = shown.map(b => '<span class="bchip">' + PIN_SVG + '<span>' + esc(b) + '</span></span>').join('');
+  let chips = shown.map(b => '<a class="bchip" href="' + esc(mapUrl(b.q)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(b.name + ' 구글 지도에서 열기') + '">' + PIN_SVG + '<span>' + esc(b.name) + '</span>' + EXT_SVG + '</a>').join('');
   if(branches.length > 2){
     chips += showAll
       ? '<button class="bchip more" type="button" data-more="' + cat + '" aria-label="' + c.name + ' 지점 접기">접기</button>'
       : '<button class="bchip more" type="button" data-more="' + cat + '" aria-label="' + c.name + ' 지점 ' + (branches.length - 2) + '곳 더 보기">+' + (branches.length - 2) + '</button>';
+  }
+  const nb = NEARBY[cat];
+  if(nb){
+    const city = CITIES[state.city];
+    chips += '<a class="bchip nearby" href="' + esc(mapUrl(nb.q + ' ' + city.ja)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(city.name + ' 근처 ' + c.name + ' 매장 구글 지도에서 검색') + '"><span class="emoji" aria-hidden="true">🗺️</span><span>' + esc(nb.label) + '</span>' + EXT_SVG + '</a>';
   }
   const body = items.length
     ? '<ul class="list">' + items.map(renderItem).join('') + '</ul>'
