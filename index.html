@@ -54,6 +54,16 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .cb .emoji{font-size:15px}
 .cb.on{background:var(--pri);color:#fff;box-shadow:0 4px 10px rgba(17,93,83,.25)}
 
+/* ── 🏨 현재 도시 호텔 위치 배지 (누르면 설정 열림) ── */
+.hotel-bar{display:flex;align-items:center;gap:5px;width:100%;margin-top:7px;padding:6px 9px;border-radius:12px;background:#FFFFFF;border:1px dashed #DDD9CC;color:#6F7773;font-size:11.5px;font-weight:700;text-align:left;line-height:1.35;letter-spacing:-.1px}
+.hotel-bar .emoji{font-size:12.5px;line-height:1.2;flex:0 0 auto}
+.hotel-bar .h-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.hotel-bar .h-act{flex:0 0 auto;padding:1px 7px;border-radius:8px;background:#F1EFE8;border:1px solid #E2DFD4;color:#5C6561;font-size:10.5px;font-weight:700;line-height:1.45;white-space:nowrap}
+.hotel-bar.on{background:#FFF9EA;border:1px solid #EBD9A6;color:#6E5200}
+.hotel-bar.on .h-act{background:#FFFFFF;border-color:#E5D198;color:#7A5B00}
+.hotel-bar:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.hotel-bar:active{transform:scale(.995)}
+
 .pcard{margin-top:9px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 12px 10px;box-shadow:0 4px 12px rgba(45,55,50,.05)}
 .p-top{display:flex;align-items:baseline;justify-content:space-between}
 .p-lab{font-size:12.5px;font-weight:700;color:#4F5955;display:flex;align-items:center;gap:5px}
@@ -114,6 +124,8 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .bchip.more{padding:0 6px;background:#FFFFFF;border-style:dashed;color:var(--c);font-size:10.5px}
 .bchip.nearby{padding:0 6px 0 5px;background:#FFFFFF;border-color:var(--edge);color:var(--c)}
 .bchip.nearby .emoji{font-size:10.5px;line-height:1}
+.bchip.hotel-near{padding:0 6px 0 5px;background:#FFF8E6;border-color:#E9D7A2;color:#775800}
+.bchip.hotel-near .emoji{font-size:10.5px;line-height:1}
 
 .list{list-style:none}
 .item{display:block;padding:9px 1px 10px;margin-top:6px;border-top:1px dashed var(--edge)}
@@ -227,6 +239,8 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .set-wrap{z-index:55}
 .set-div{height:1px;background:var(--line);border:none;margin:14px 0 2px}
 .drv-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.drv-hd.hotel-hd{margin-top:0}
+.hotel-hint b{color:#6E5200}
 .drv-hd .lab2{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#3F4A46}
 .drv-hd .lab2 .emoji{font-size:13px;line-height:1}
 .ks-pill.bad{background:#FBEDE7;border-color:#F2C6B2;color:#B8441F}
@@ -300,6 +314,12 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
       <button class="cb" type="button" data-city="fukuoka" role="tab" aria-selected="false"><span class="emoji">🍜</span>후쿠오카</button>
     </div>
 
+    <button class="hotel-bar" id="hotel-bar" type="button" aria-label="도쿄 호텔 위치 등록 · 설정 열기">
+      <span class="emoji" aria-hidden="true">🏨</span>
+      <span class="h-t" id="hotel-bar-t">도쿄 호텔 위치를 등록해 보세요</span>
+      <span class="h-act" id="hotel-bar-act">설정</span>
+    </button>
+
     <div class="pcard">
       <div class="p-top">
         <span class="p-lab"><span class="emoji">🛍</span>쇼핑 진행률</span>
@@ -316,7 +336,7 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
   </header>
 
   <main class="secs" id="secs"></main>
-  <p class="foot">v1.2.0 · 구매 체크·메모·직접 추가한 물건은 이 기기에 저장되고, 설정에서 구글 드라이브 자동 저장을 켜면 백업돼요</p>
+  <p class="foot">v1.2.0 · 구매 체크·메모·호텔 위치·직접 추가한 물건은 이 기기에 저장되고, 설정에서 구글 드라이브 자동 저장을 켜면 백업돼요</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="물건 추가"><span class="plus">＋</span>추가</button>
@@ -405,6 +425,21 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
       <button class="x" type="button" data-setclose aria-label="닫기"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button>
     </div>
     <div class="sheet-bd" id="bd-settings">
+      <div class="drv-hd hotel-hd" id="hotel-sec">
+        <span class="lab2"><span class="emoji">🏨</span>내 호텔 위치</span>
+        <span class="ks-pill" id="hotel-pill"><i></i><span id="hotel-pill-t">미등록</span></span>
+      </div>
+      <p class="set-hint hotel-hint">머무는 호텔을 넣으면 판매처 카드마다 <b>🏨 호텔 근처</b> 버튼이 생겨, 구글 지도에서 그 호텔 주변의 매장을 바로 찾아줘요.</p>
+      <div class="fld">
+        <label class="lab" for="s-hotel-tokyo">도쿄 호텔</label>
+        <input type="text" id="s-hotel-tokyo" placeholder="예: 신주쿠 프린스 호텔 또는 Shinjuku Prince Hotel" autocomplete="off" enterkeyhint="next">
+      </div>
+      <div class="fld">
+        <label class="lab" for="s-hotel-fukuoka">후쿠오카 호텔</label>
+        <input type="text" id="s-hotel-fukuoka" placeholder="예: 하카타역 또는 미츠이 가든 호텔 하카타" autocomplete="off" enterkeyhint="done">
+      </div>
+
+      <hr class="set-div">
       <div class="key-status">
         <span class="ks-pill" id="key-pill"><i></i><span id="key-status-t">미설정</span></span>
         <span class="ks-mask" id="key-mask" hidden></span>
@@ -441,7 +476,7 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
       </div>
       <p class="drv-meta" id="drv-meta">아직 연결하지 않았어요</p>
       <p class="drv-msg" id="drv-msg" role="status" aria-live="polite" hidden></p>
-      <p class="set-hint">주소를 저장해 두면 물건 추가·수정·삭제·체크·메모가 바뀔 때마다 1.5초 뒤 자동으로 저장되고, 앱을 새로 열 때 최신 백업을 불러와요. 앱을 지웠다 다시 깔아도 직접 추가한 물건·사진·체크·메모가 그대로 복원돼요. 백업 비밀번호는 비워두어도 되고, 첫 저장 때 넣은 비밀번호가 백업 파일에 걸려요(바꾸거나 없애려면 Apps Script 편집기에서 resetBackupPassword()를 한 번 실행). Apps Script 코드는 <a href="https://github.com/yuuunjk/japan-shopping/blob/main/apps-script.gs" target="_blank" rel="noopener noreferrer">apps-script.gs</a>에 있어요.</p>
+      <p class="set-hint">주소를 저장해 두면 물건 추가·수정·삭제·체크·메모·호텔 위치가 바뀔 때마다 1.5초 뒤 자동으로 저장되고, 앱을 새로 열 때 최신 백업을 불러와요. 앱을 지웠다 다시 깔아도 직접 추가한 물건·사진·체크·메모·호텔 위치가 그대로 복원돼요. 백업 비밀번호는 비워두어도 되고, 첫 저장 때 넣은 비밀번호가 백업 파일에 걸려요(바꾸거나 없애려면 Apps Script 편집기에서 resetBackupPassword()를 한 번 실행). Apps Script 코드는 <a href="https://github.com/yuuunjk/japan-shopping/blob/main/apps-script.gs" target="_blank" rel="noopener noreferrer">apps-script.gs</a>에 있어요.</p>
     </div>
     <div class="sheet-ft">
       <button type="button" class="btn ghost" data-setclose id="btn-set-close">닫기</button>
@@ -460,6 +495,7 @@ const VERSION = 'v1.2.0';
 const LS_CHECKED = 'jp_shop_checked_v1';   // { [id]: true }  — 구매 체크
 const LS_USER    = 'jp_shop_user_items_v1'; // [{id,cat,name,nameJa,sub,price,tip,img,created}] — 직접 추가한 물건
 const LS_MEMO    = 'jp_shop_memo_v1';      // { [id]: '메모' } — 내 메모
+const LS_HOTELS  = 'jp_shop_hotels_v1';    // { tokyo:'...', fukuoka:'...' } — 🏨 내 호텔 위치
 const LS_KEY     = 'jp_shop_gemini_key_v1'; // 사용자가 넣은 Gemini API 키 (이 기기에만)
 const LS_DRIVE   = 'jp_shop_drive_v1';     // ☁️ 구글 드라이브 자동 저장 설정·상태 (이 기기에만)
 const SS_CITY    = 'jp_shop_city_v1';      // 이번 창에서 고른 도시(새로 열면 도쿄부터)
@@ -691,6 +727,18 @@ userItems = userItems.filter(i => i && typeof i === 'object' && i.id && i.name);
   if(changed) saveJSON(LS_USER, userItems);
 })();
 
+/* 🏨 내 호텔 위치 — 도시별 호텔 이름(자유 입력). 비어 있으면 '🏨 호텔 근처' 칩을 숨긴다. */
+const HOTEL_CITIES = ['tokyo', 'fukuoka'];
+function normHotel(s){ return typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, 80) : ''; }
+function normHotels(raw){
+  const out = { tokyo:'', fukuoka:'' };
+  if(raw && typeof raw === 'object') HOTEL_CITIES.forEach(k => { out[k] = normHotel(raw[k]); });
+  return out;
+}
+let hotels = normHotels(loadJSON(LS_HOTELS, {}));
+function saveHotels(){ return saveJSON(LS_HOTELS, hotels); }
+function hotelFor(city){ return normHotel(hotels[city]); }
+
 function loadOpenOverride(){
   try{ const v = JSON.parse(ssGet(SS_OPEN) || '{}'); return (v && typeof v === 'object') ? v : {}; }catch(e){ return {}; }
 }
@@ -810,9 +858,14 @@ function renderSection(cat){
       : '<button class="bchip more" type="button" data-more="' + cat + '" aria-label="' + c.name + ' 지점 ' + (branches.length - 2) + '곳 더 보기">+' + (branches.length - 2) + '</button>';
   }
   const nb = NEARBY[cat];
+  const hotel = hotelFor(state.city);
   if(nb){
     const city = CITIES[state.city];
     chips += '<a class="bchip nearby" href="' + esc(mapUrl(nb.q + ' ' + city.ja)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(city.name + ' 근처 ' + c.name + ' 매장 구글 지도에서 검색') + '"><span class="emoji" aria-hidden="true">🗺️</span><span>' + esc(nb.label) + '</span>' + EXT_SVG + '</a>';
+    /* 현재 도시 호텔이 저장돼 있으면 바로 옆에 '🏨 호텔 근처' 칩 — 그 호텔 주변에서 이 판매처를 검색 */
+    if(hotel){
+      chips += '<a class="bchip hotel-near" href="' + esc(mapUrl(nb.q + ' near ' + hotel + ' ' + city.ja)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(city.name + ' ' + hotel + ' 근처 ' + c.name + ' 매장 구글 지도에서 검색') + '"><span class="emoji" aria-hidden="true">🏨</span><span>호텔 근처</span>' + EXT_SVG + '</a>';
+    }
   }
   const body = items.length
     ? '<ul class="list">' + items.map(renderItem).join('') + '</ul>'
@@ -837,6 +890,7 @@ function render(){
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
+  renderHotelBar();
 
   const items = allItems();
   const total = items.length;
@@ -877,6 +931,18 @@ function toast(msg){
   t.classList.add('on');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('on'), 1700);
+}
+
+/* 헤더 도시 탭 아래 호텔 배지 — 등록돼 있으면 '도쿄 · 호텔이름', 아니면 은은한 등록 안내 */
+function renderHotelBar(){
+  const bar = document.getElementById('hotel-bar');
+  if(!bar) return;
+  const city = CITIES[state.city];
+  const h = hotelFor(state.city);
+  bar.classList.toggle('on', !!h);
+  document.getElementById('hotel-bar-t').textContent = h ? (city.name + ' · ' + h) : (city.name + ' 호텔 위치를 등록해 보세요');
+  document.getElementById('hotel-bar-act').textContent = h ? '변경' : '설정';
+  bar.setAttribute('aria-label', h ? (city.name + ' 호텔 위치 ' + h + ' · 눌러서 변경') : (city.name + ' 호텔 위치 등록 · 설정 열기'));
 }
 
 function setCity(city){
@@ -1651,10 +1717,26 @@ function keyStatusUi(){
   refreshAiBox();
   updateGearUi();
 }
+function hotelUi(){
+  const pill = document.getElementById('hotel-pill');
+  const t = document.getElementById('hotel-pill-t');
+  if(!pill || !t) return;
+  const on = !!(hotelFor('tokyo') || hotelFor('fukuoka'));
+  pill.classList.toggle('on', on);
+  t.textContent = on ? '등록됨' : '미등록';
+}
+function syncHotelInputs(){
+  const ti = document.getElementById('s-hotel-tokyo');
+  const fi = document.getElementById('s-hotel-fukuoka');
+  if(ti) ti.value = hotels.tokyo || '';
+  if(fi) fi.value = hotels.fukuoka || '';
+  hotelUi();
+}
 function openSettings(){
   resetKeyDel();
   setKeyErr('');
   setDriveMsg('', '');
+  syncHotelInputs();
   const inp = document.getElementById('f-key');
   inp.value = '';
   inp.type = 'password';
@@ -1709,6 +1791,22 @@ async function saveSettings(){
   const beforeUrl = drive.url;
   const r = commitDriveFields();
   if(!r.ok){ setKeyErr(r.err); const u = document.getElementById('f-drive-url'); if(u) u.focus(); return; }
+  /* 🏨 호텔 위치 저장 — 바뀌면 카드의 '🏨 호텔 근처' 칩을 다시 그리고 드라이브 자동 백업 */
+  const nextHotels = normHotels({
+    tokyo: document.getElementById('s-hotel-tokyo').value,
+    fukuoka: document.getElementById('s-hotel-fukuoka').value
+  });
+  const hotelsChanged = nextHotels.tokyo !== hotels.tokyo || nextHotels.fukuoka !== hotels.fukuoka;
+  hotels = nextHotels;
+  if(hotelsChanged){
+    saveHotels();
+    renderHotelBar();
+    syncHotelInputs();
+    render();
+    markLocalChange();
+  } else {
+    syncHotelInputs();
+  }
   if(driveConfigured()){
     const fresh = (beforeUrl !== drive.url) || !drive.connected || !!drive.lastErr;
     if(fresh){
@@ -1996,13 +2094,14 @@ async function driveVerify(showMsg){
 
 /* ── 백업 데이터 정리·병합 ── */
 function dataSnapshot(){
-  return { checks: Object.assign({}, checks), memos: Object.assign({}, memos), userItems: userItems.map(it => Object.assign({}, it)) };
+  return { checks: Object.assign({}, checks), memos: Object.assign({}, memos), userItems: userItems.map(it => Object.assign({}, it)), hotels: normHotels(hotels) };
 }
 function hasAnyData(d){
-  return !!(d && ((d.userItems && d.userItems.length) || Object.keys(d.checks || {}).length || Object.keys(d.memos || {}).length));
+  const h = normHotels(d && d.hotels);
+  return !!(d && ((d.userItems && d.userItems.length) || Object.keys(d.checks || {}).length || Object.keys(d.memos || {}).length || h.tokyo || h.fukuoka));
 }
 function normData(raw){
-  const out = { checks:{}, memos:{}, userItems:[] };
+  const out = { checks:{}, memos:{}, userItems:[], hotels:{ tokyo:'', fukuoka:'' } };
   if(!raw || typeof raw !== 'object') return out;
   if(raw.checks && typeof raw.checks === 'object') Object.keys(raw.checks).forEach(k => { if(raw.checks[k]) out.checks[k] = true; });
   if(raw.memos && typeof raw.memos === 'object') Object.keys(raw.memos).forEach(k => { if(typeof raw.memos[k] === 'string' && raw.memos[k]) out.memos[k] = raw.memos[k]; });
@@ -2024,6 +2123,7 @@ function normData(raw){
       out.userItems.push(cp);
     });
   }
+  out.hotels = normHotels(raw.hotels);
   return out;
 }
 function canonData(d){
@@ -2031,7 +2131,7 @@ function canonData(d){
   const ck = {}; Object.keys(n.checks).sort().forEach(k => { ck[k] = true; });
   const mm = {}; Object.keys(n.memos).sort().forEach(k => { mm[k] = n.memos[k]; });
   const ui = n.userItems.slice().sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  return JSON.stringify({ c: ck, m: mm, u: ui });
+  return JSON.stringify({ c: ck, m: mm, u: ui, h: [n.hotels.tokyo, n.hotels.fukuoka] });
 }
 /* 같은 항목 id 는 더 최근에 바뀐 쪽(updatedAt·created)이 이기고, 체크는 합집합, 메모는 비어 있지 않은 쪽 */
 function mergeData(local, remote){
@@ -2050,15 +2150,21 @@ function mergeData(local, remote){
   Object.keys(local.checks || {}).forEach(k => { if(local.checks[k]) ck[k] = true; });
   const mm = Object.assign({}, remote.memos || {});
   Object.keys(local.memos || {}).forEach(k => { if(local.memos[k]) mm[k] = local.memos[k]; });
-  return { checks: ck, memos: mm, userItems: order.map(id => byId[id]) };
+  /* 호텔은 도시별로 이 기기 값이 있으면 이 기기, 비어 있으면 원격 값 */
+  const hL = normHotels(local.hotels), hR = normHotels(remote.hotels);
+  const mmH = {};
+  HOTEL_CITIES.forEach(k => { mmH[k] = hL[k] || hR[k] || ''; });
+  return { checks: ck, memos: mm, userItems: order.map(id => byId[id]), hotels: mmH };
 }
 function applyData(d){
   checks = Object.assign({}, d.checks || {});
   memos = Object.assign({}, d.memos || {});
   userItems = (d.userItems || []).map(it => Object.assign({}, it));
-  saveJSON(LS_CHECKED, checks); saveJSON(LS_MEMO, memos); saveJSON(LS_USER, userItems);
+  hotels = normHotels(d.hotels);
+  saveJSON(LS_CHECKED, checks); saveJSON(LS_MEMO, memos); saveJSON(LS_USER, userItems); saveJSON(LS_HOTELS, hotels);
   state.openOverride = {};
   ssSet(SS_OPEN, '{}');
+  syncHotelInputs();
   render();
 }
 
@@ -2230,6 +2336,7 @@ document.addEventListener('click', (e) => {
   if(e.target.closest('#lb-close')){ closeLightbox(); return; }
   if(e.target.id === 'lightbox'){ closeLightbox(); return; }
   if(e.target.closest('#btn-settings')){ openSettings(); return; }
+  if(e.target.closest('#hotel-bar')){ openSettings(); return; }
   if(e.target.closest('#btn-key-save')){ saveSettings(); return; }
   if(e.target.closest('#btn-key-del')){ onKeyDeleteClick(); return; }
   if(e.target.closest('#key-eye')){ toggleKeyEye(); return; }
@@ -2284,6 +2391,12 @@ document.getElementById('f-drive-url').addEventListener('keydown', (e) => {
   if(e.key === 'Enter'){ e.preventDefault(); saveSettings(); }
 });
 document.getElementById('f-drive-pw').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){ e.preventDefault(); saveSettings(); }
+});
+document.getElementById('s-hotel-tokyo').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){ e.preventDefault(); saveSettings(); }
+});
+document.getElementById('s-hotel-fukuoka').addEventListener('keydown', (e) => {
   if(e.key === 'Enter'){ e.preventDefault(); saveSettings(); }
 });
 
