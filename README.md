@@ -1,6 +1,6 @@
 # 일본 쇼핑 리스트 (japan-shopping)
 
-도쿄·후쿠오카 여행 쇼핑 리스트 PWA — 판매처별 섹션 체크리스트(2안) · 사진 자동 인식 · **v1.1.0**
+도쿄·후쿠오카 여행 쇼핑 리스트 PWA — 판매처별 섹션 체크리스트(2안) · 사진 자동 인식 · ☁️ 구글 드라이브 자동 저장 · **v1.2.0**
 
 - 주소: https://yuuunjk.github.io/japan-shopping/
 - 화면: 412×915 폰 세로 최적화, 회전은 기기 설정을 따름(매니페스트에 `orientation` 없음)
@@ -8,16 +8,38 @@
 
 ## 화면
 
-- 상단: `도쿄 / 후쿠오카` 전환 · 쇼핑 진행률(`X/N 완료` + 항목 수만큼의 세그먼트 바) · 우측 `v1.1.0` 배지 + `⚙️` 설정 버튼(키가 연결되면 초록 점)
-- 판매처 섹션 5개: `칼디 ☕` · `돈키호테 🐧` · `드럭스토어 💊` · `편의점 🏪` · `기타 🎁`
+- 상단: `도쿄 / 후쿠오카` 전환 · 쇼핑 진행률(`X/N 완료` + 항목 수만큼의 세그먼트 바) · 우측 `v1.2.0` 배지 + `⚙️` 설정 버튼(키 또는 드라이브가 연결되면 초록 점)
+- 진행률 아래 **`전체 | 살 것만 | 샀어요` 필터 칩** (v1.2.0) — 각 칩에 항목 수 배지
+  - `살 것만`: 아직 체크하지 않은 항목만 · `샀어요`: 체크한 항목만
+  - 필터 중에는 보여 줄 항목이 있는 섹션만 펼쳐서 보이고, 항목이 0개인 섹션은 숨김. 남는 항목이 없으면 안내 문구
+  - `전체`: 기존처럼 12개 판매처 섹션 모두 표시(물건 없는 섹션은 접힘 + 빈 안내)
+  - 필터 선택은 이번 창에서만 유지(새로 열면 `전체`)
+- 판매처 섹션 12개 (v1.2.0): `칼디 ☕` · `돈키호테 🐧` · `드럭스토어 💊` · `세븐일레븐 7️⃣` · `로손 🏪` · `패밀리마트 🍙` · `무인양품 🧺` · `다이소 💯` · `스탠다드 프로덕츠 🌿` · `유니클로 👕` · `로프트 ✏️` · `기타 🎁`
+  - v1.1.0 의 `편의점(conv)` 은 세븐일레븐·로손·패밀리마트 3사로 분리. 예전에 `conv` 로 저장해 둔 직접 추가 항목은 불러올 때 `기타(etc)` 로 옮겨 깨지지 않음
   - 섹션 헤더: 도시별 지점 수(`도쿄 3곳`), 완료/전체 카운트 배지, 접기/펼치기
   - 지점 칩: 앞 2곳 + `+N`(펼치면 전 지점, `접기`로 다시 접힘) · 칩을 탭하면 **구글 지도**에서 그 지점이 열림(일본어 공식 매장명 + 도시 검색, 새 탭·핀/외부링크 아이콘)
-  - `🗺️ 칼디 주변` 같은 **주변 검색** 칩: 지금 고른 도시(도쿄/후쿠오카)에서 그 판매처 매장을 구글 지도로 바로 검색
+  - `🗺️ 칼디 주변` 같은 **주변 검색** 칩: 지금 고른 도시(도쿄/후쿠오카)에서 그 판매처 매장을 구글 지도로 바로 검색 (12개 판매처 모두)
   - 물건이 없는 섹션은 처음에 접혀 있고, 물건이 있는 섹션은 펼쳐져 열림
 - 항목 행: 구매 체크(원) · 썸네일(탭하면 사진 크게 보기) · 제품명(한국어 정확한 명칭)/일본어 공식 명칭/영문·용량/내 메모 · 가격
   - 구매 팁(`tip`)이 있으면 항목 아래 작은 `💡 ...` 박스로 보이고(줄바꿈한 여러 줄 그대로 표시), 상세 시트에도 보임
-- `＋ 추가`(우측 하단): 사진 · 제품명 · 일본어 이름(선택) · 영문/메모 · 예상 가격 · 판매처 · 구매 팁(선택) · 갤러리 사진(자동 리사이즈)
+- `＋ 추가`(우측 하단): 사진 · 제품명 · 일본어 이름(선택) · 영문/메모 · 예상 가격 · 판매처(12종 3열×4줄 칩 그리드) · 구매 팁(선택) · 갤러리 사진(자동 리사이즈)
 - 항목 이름을 탭하면 상세 시트: 기본 항목은 정보 + `내 메모`, 직접 추가한 항목은 수정·삭제
+
+## ☁️ 구글 드라이브 자동 저장 & 복원 (v1.2.0)
+
+- `⚙️ 설정` 시트 아래쪽 **☁️ 구글 드라이브 자동 저장** 섹션
+  - 입력칸: `Apps Script 웹앱 주소 (/exec)`, `백업 비밀번호`(선택 — 비워두어도 됨, `보기/숨기기` 토글)
+  - 버튼: `지금 드라이브에 저장`, `드라이브에서 불러오기` · 상태 배지(`미설정 / 연결됨 / 비밀번호 오류 / 연결 오류`) · `마지막 저장 · 마지막 복원` 시각 표시
+  - `저장` 버튼은 Gemini API 키(비우면 기존 키 유지)와 드라이브 주소·비밀번호를 함께 저장하고 ping 으로 연결·비밀번호를 확인
+- **자동 동작**: 주소가 저장돼 있으면 물건 추가·수정·삭제·체크·메모 변경 시 **1.5초 디바운스**로 자동 저장
+  - 저장은 `fetch(url, { method:'POST', mode:'no-cors', body: JSON.stringify({action:'push', pw, savedAt, data}) })` — 사진(base64)이 여러 장 들어가도 되도록 응답을 읽지 않는 no-cors 로 보냄
+  - 앱을 새로 열면 0.5초 뒤 최신 백업을 확인 — 로컬이 비었거나 백업이 더 새로우면 불러오고, 로컬에 아직 안 올라간 변경이 있으면 **합쳐서(항목 id 합집합·체크 합집합·메모는 비어 있지 않은 쪽·같은 id 는 updatedAt 이 최신인 쪽)** 복원 후 다시 저장
+  - 불러오기는 CORS `fetch`(GET `?action=pull&pw=…`) 를 먼저 시도하고, 실패하면 **JSONP**(script 태그, `callback=…`) 폴백
+  - 백업 비밀번호는 이 기기에만 저장하고, 요청에는 SHA-256 해시(`sha256:…`)만 보냄. 백업 파일에는 그 해시가 `pw` 로 저장되어 다른 기기에서 같은 비밀번호를 넣어야 열림 (한 번 걸린 비밀번호는 앱에서 바꿀 수 없고, 편집기에서 `resetBackupPassword()` 를 실행하면 지워짐)
+  - 백업 내용: `{ checks, memos, userItems }`(직접 추가한 물건의 사진 `img` dataURL 포함)
+- **Apps Script 코드**: 앱 저장소의 `apps-script.gs` (= `downloads/japan_apps-script.txt`) — 통째로 복사해 script.google.com 새 프로젝트에 붙여넣고 [배포] → [새 배포] → [웹 앱] · 실행: 나 · 액세스: 모든 사용자 → `/exec` 주소를 앱 설정에 붙여넣음
+  - 드라이브의 `japan-shopping-backup/japan_shopping_backup.json` 에 저장·조회 (`doGet` ping/pull · `doPost` push · 비밀번호 검증 · LockService · `checkBackup()` · `resetBackupPassword()`)
+  - 접속: `GET ?action=ping&pw=…`, `GET ?action=pull&pw=…`, `POST {action:'push', pw, savedAt, data}` (+ `&callback=…` JSONP)
 
 ## ✨ AI 사진 자동 인식 (v1.1.0)
 
@@ -35,26 +57,29 @@
   - 404(모델 없음·새 키 차단)면 응답문의 대체 모델 힌트(`models/(gemini-[a-z0-9.-]+)`)를 꺼내 **그 모델을 다음 차례로 즉시 시도**한 뒤, 나머지 후보로 순차 폴백
   - **429(무료 사용 한도) 폴백**: 그라운딩 호출이 429면 같은 모델을 그라운딩 없이 다시 시도하고, 그것도 429면 다음 후보 모델(`flash-lite` 계열 포함)로 계속 넘어간다. 모든 후보가 전부 429(또는 실패)일 때만 마지막 429 안내를 띄운다
   - 키 오류(400·401) · 권한(403)만 폴백 없이 바로 한국어 안내. 오류 문구 끝에는 진단용 짧은 코드가 붙는다 — 예: `(429 · gemini-2.0-flash)`
-- 응답 JSON 필드: `name`(한국어 공식 제품명) · `nameJa`(일본어 공식 제품명) · `sub`(영문/용량) · `price`(`¥645`) · `cat`(`kaldi|donki|drug|conv|etc`) · `tip`(구매 팁 — 짧은 1~3줄, `\n` 줄바꿈 허용, 없으면 `""`)
+- 응답 JSON 필드: `name`(한국어 공식 제품명) · `nameJa`(일본어 공식 제품명) · `sub`(영문/용량) · `price`(`¥645`) · `cat`(`kaldi|donki|drug|seven|lawson|famima|muji|daiso|standard|uniqlo|loft|etc`, v1.2.0) · `tip`(구매 팁 — 짧은 1~3줄, `\\n` 줄바꿈 허용, 없으면 `""`)
+  - `applyAiResult` 는 새 12개 키와 함께 흔한 동의어(일본어 매장명·영문·한국어 이름, 예전 `conv`)를 매핑한다
 
 ## 데이터 구조
 
 - `index.html` 안 `DEFAULT_ITEMS` — 공식 목록(내가 캡처를 받아 추가해 푸시하는 항목)
-  - 필드: `id, cat(kaldi|donki|drug|conv|etc), name(한국어 정확한 명칭), nameJa(일본어 공식 명칭, 매장에서 찾기용), sub(영문/용량), price, tip(선택), img, thumb`
+  - 필드: `id, cat(kaldi|donki|drug|seven|lawson|famima|muji|daiso|standard|uniqlo|loft|etc), name(한국어 정확한 명칭), nameJa(일본어 공식 명칭, 매장에서 찾기용), sub(영문/용량), price, tip(선택), img, thumb`
   - 첫 항목: `스위츠 & 캔디 초콜릿 크림즈 (바닐라)` / `スウィーツ＆キャンディ チョコレートクリームズ（バニラ）` / `Belgian Chocolate Creams Vanilla · 100g` / `¥645`
   - 새 항목을 넣을 때: 캡처를 `assets/items/<id>.jpg`(+ `-thumb.jpg`)로 넣고 `sw.js`의 `CACHE` r번호와 `ASSETS`를 올린다
-- `BRANCHES` — 도시별 판매처 주요 지점: `{ name(칩 표기), q(구글 지도 검색어 = 일본어 공식 매장명 + 도시) }` (섹션 헤더 칩)
+- `BRANCHES` — 도시별 판매처 주요 지점(12개 판매처 × 도쿄/후쿠오카 2~3곳): `{ name(칩 표기), q(구글 지도 검색어 = 일본어 공식 매장명 + 도시) }` (섹션 헤더 칩)
   - 링크 형식: `https://www.google.com/maps/search/?api=1&query=<encodeURIComponent(q)>`, `target="_blank" rel="noopener noreferrer"`
-- `NEARBY` — 판매처별 주변 검색: `{ label(예: '칼디 주변'), q('カルディコーヒーファーム' 등) }` → 쿼리는 `q + ' ' + 도시 일본어명(東京/福岡)`
+- `NEARBY` — 판매처별 주변 검색(12개 모두): `{ label(예: '칼디 주변'), q('カルディコーヒーファーム' 등) }` → 쿼리는 `q + ' ' + 도시 일본어명(東京/福岡)`
 - localStorage(이 기기 저장):
   - `jp_shop_checked_v1` — `{ [id]: true }` 구매 체크 (id 기준이라 공식 목록이 늘어도 유지)
-  - `jp_shop_user_items_v1` — 직접 추가한 물건 배열(`tip` 선택 필드 포함, 사진은 800px 이하 JPEG dataURL)
+  - `jp_shop_user_items_v1` — 직접 추가한 물건 배열(`tip` 선택 필드 포함, 사진은 800px 이하 JPEG dataURL, `updatedAt` 은 수정 시)
   - `jp_shop_memo_v1` — `{ [id]: '메모' }`
   - `jp_shop_gemini_key_v1` — 사용자가 넣은 Gemini API 키 (v1.1.0)
-- sessionStorage(창을 닫으면 사라짐 → 새로 열면 도쿄·기본 섹션부터):
-  - `jp_shop_city_v1`, `jp_shop_open_v1`
+  - `jp_shop_drive_v1` — `{ url, pw, lastSaveAt, lastLoadAt, lastSyncAt, lastLocalChangeAt, connected, lastErr }` 드라이브 자동 저장 설정·상태 (v1.2.0)
+- sessionStorage(창을 닫으면 사라짐 → 새로 열면 도쿄·전체 필터·기본 섹션부터):
+  - `jp_shop_city_v1`, `jp_shop_open_v1`, `jp_shop_filter_v1`(v1.2.0)
 
 ## 파일
 
 - `index.html` — 앱 본체(HTML+CSS+JS 한 파일)
-- `manifest.webmanifest`, `sw.js` (캐시 `japan-shopping-v1.1.0-r4`), 아이콘 4종, `fonts/`, `assets/items/`
+- `apps-script.gs` — ☁️ 구글 드라이브 자동 백업용 Google Apps Script 코드(같은 내용: `downloads/japan_apps-script.txt`)
+- `manifest.webmanifest`, `sw.js` (캐시 `japan-shopping-v1.2.0-r1`), 아이콘 4종, `fonts/`, `assets/items/`

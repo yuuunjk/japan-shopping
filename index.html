@@ -64,6 +64,16 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .segs i{flex:1;height:7px;border-radius:99px;background:var(--track);transition:background .2s}
 .segs i.on{background:linear-gradient(90deg,#2A9384,#1C7C6F)}
 
+/* ── filter chips: 전체 | 살 것만 | 샀어요 ── */
+.fchips{display:flex;gap:6px;margin-top:9px}
+.fchip{flex:1;min-width:0;height:36px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12.5px;font-weight:700;color:#5C6561;letter-spacing:-.1px;transition:background .16s,border-color .16s,color .16s;padding:0 4px}
+.fchip em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--mut);line-height:1;letter-spacing:0}
+.fchip.on{background:var(--pri-tint);border-color:var(--pri);color:var(--pri-deep);box-shadow:0 0 0 1px rgba(28,124,111,.08) inset}
+.fchip.on em{color:var(--pri-deep)}
+.fchip:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.fempty{display:flex;align-items:center;justify-content:center;gap:6px;padding:24px 12px;border-radius:16px;background:var(--card);border:1px dashed var(--line);color:var(--sub);font-size:12.5px;font-weight:700;line-height:1.4;text-align:center;word-break:keep-all}
+.fempty .emoji{font-size:15px;line-height:1;flex:0 0 auto}
+
 /* ── sections ── */
 .secs{display:flex;flex-direction:column;gap:9px;margin-top:10px}
 .sec{--c:#8F5A2C;--tint:#F8EDE0;--edge:#ECD6BC;--deep:#7C4B22;--tint2:#FFF9F1;
@@ -71,7 +81,14 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .sec[data-cat="kaldi"]{--c:#8F5A2C;--tint:#F8EBDB;--edge:#EBD3B6;--deep:#7C4B22;--tint2:#FFF8EF}
 .sec[data-cat="donki"]{--c:#8A6400;--tint:#FCF2CC;--edge:#EEDB93;--deep:#6E5000;--tint2:#FFFCEB}
 .sec[data-cat="drug"]{--c:#177C68;--tint:#DFF2EC;--edge:#BBDDD4;--deep:#0F6455;--tint2:#F3FBF8}
-.sec[data-cat="conv"]{--c:#C1502B;--tint:#FBE5DA;--edge:#F2C6B2;--deep:#A03D1C;--tint2:#FFF6F1}
+.sec[data-cat="seven"]{--c:#C1502B;--tint:#FBE5DA;--edge:#F2C6B2;--deep:#A03D1C;--tint2:#FFF6F1}
+.sec[data-cat="lawson"]{--c:#2F63A8;--tint:#E3ECF8;--edge:#C4D6EE;--deep:#244E87;--tint2:#F5F9FE}
+.sec[data-cat="famima"]{--c:#2C7A43;--tint:#E1F3E5;--edge:#BFE2C8;--deep:#215F34;--tint2:#F4FBF6}
+.sec[data-cat="muji"]{--c:#8C2F39;--tint:#F7E7E8;--edge:#EACBCD;--deep:#74252D;--tint2:#FDF6F6}
+.sec[data-cat="daiso"]{--c:#B83A5C;--tint:#FBE6EC;--edge:#F2C5D3;--deep:#96304B;--tint2:#FFF7F9}
+.sec[data-cat="standard"]{--c:#4E7A3A;--tint:#EAF3E2;--edge:#CBE0BC;--deep:#3E612E;--tint2:#F7FBF3}
+.sec[data-cat="uniqlo"]{--c:#C2232B;--tint:#FBE4E4;--edge:#F2BDBD;--deep:#9E1C22;--tint2:#FFF7F7}
+.sec[data-cat="loft"]{--c:#6B4E9B;--tint:#EEE8F8;--edge:#D5C7EC;--deep:#553D7B;--tint2:#FAF8FE}
 .sec[data-cat="etc"]{--c:#5B6785;--tint:#ECEFF6;--edge:#D3D9E6;--deep:#454F69;--tint2:#FAFBFE}
 
 .sec-h{width:100%;display:flex;align-items:center;gap:9px;padding:8px 11px 8px 10px;background:linear-gradient(90deg,var(--tint),var(--tint2));text-align:left}
@@ -208,6 +225,20 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .set-hint{margin-top:9px;font-size:10.5px;color:var(--mut);line-height:1.55}
 .set-hint a{color:var(--pri-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .set-wrap{z-index:55}
+.set-div{height:1px;background:var(--line);border:none;margin:14px 0 2px}
+.drv-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.drv-hd .lab2{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#3F4A46}
+.drv-hd .lab2 .emoji{font-size:13px;line-height:1}
+.ks-pill.bad{background:#FBEDE7;border-color:#F2C6B2;color:#B8441F}
+.ks-pill.bad i{background:#C1502B}
+.drv-btns{display:flex;gap:6px;margin-top:11px}
+.drv-btns .pbtn{flex:1;min-width:0;justify-content:center;height:38px;padding:0 6px;font-size:12px;white-space:nowrap}
+.drv-btns .pbtn[disabled]{opacity:.55}
+.drv-btns .pbtn .emoji{font-size:12px;line-height:1}
+.drv-meta{margin-top:7px;font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.45}
+.drv-msg{margin-top:6px;padding:7px 10px;border-radius:10px;font-size:11.5px;font-weight:700;line-height:1.4}
+.drv-msg.ok{background:var(--pri-tint);border:1px solid var(--pri-edge);color:var(--pri-deep)}
+.drv-msg.bad{background:#FBEDE7;border:1px solid #F2C6B2;color:#B8441F}
 .d-tip{display:flex;align-items:flex-start;gap:5px;margin-top:10px;padding:7px 10px;border-radius:10px;background:var(--pri-tint);border:1px solid var(--pri-edge);font-size:11.5px;font-weight:700;line-height:1.5;color:var(--pri-deep);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
 .d-tip > span:last-child{min-width:0;white-space:pre-wrap}
 .d-tip .emoji{font-size:11.5px;line-height:1.5;flex:0 0 auto}
@@ -216,9 +247,11 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .fld input:focus,.fld textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(28,124,111,.14)}
 .fld input::placeholder,.fld textarea::placeholder{color:#A9B0AC;font-weight:500}
 
-.catchips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.catchip{height:56px;border-radius:13px;border:1.5px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:700;color:#4F5955;padding:0 2px;line-height:1.2}
-.catchip .emoji{font-size:17px;line-height:1.1}
+/* 판매처 12종 — 폰(412px)에서도 넘치지 않게 3열 × 4줄 칩 그리드 */
+.catchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.catchip{height:50px;border-radius:13px;border:1.5px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:#4F5955;padding:0 4px;line-height:1.2;letter-spacing:-.2px;min-width:0}
+.catchip span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catchip .emoji{font-size:16px;line-height:1.1}
 .catchip.on{border-color:var(--pri);background:var(--pri-tint);color:var(--pri-deep);box-shadow:0 0 0 2px rgba(28,124,111,.12) inset}
 
 .d-top{display:flex;gap:12px;align-items:flex-start;margin-top:4px}
@@ -257,7 +290,7 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
         <h1>일본 쇼핑 리스트</h1>
       </div>
       <div class="hd-tools">
-        <span class="ver" id="ver">v1.1.0</span>
+        <span class="ver" id="ver">v1.2.0</span>
         <button class="gear" id="btn-settings" type="button" aria-label="설정"><span class="emoji">⚙️</span></button>
       </div>
     </div>
@@ -274,10 +307,16 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
       </div>
       <div class="segs" id="segs"></div>
     </div>
+
+    <div class="fchips" role="tablist" aria-label="보기 필터">
+      <button class="fchip on" type="button" data-filter="all" role="tab" aria-selected="true"><span>전체</span><em id="fc-all">0</em></button>
+      <button class="fchip" type="button" data-filter="todo" role="tab" aria-selected="false"><span>살 것만</span><em id="fc-todo">0</em></button>
+      <button class="fchip" type="button" data-filter="done" role="tab" aria-selected="false"><span>샀어요</span><em id="fc-done">0</em></button>
+    </div>
   </header>
 
   <main class="secs" id="secs"></main>
-  <p class="foot">v1.1.0 · 구매 체크·메모·직접 추가한 물건은 이 기기에 저장돼요</p>
+  <p class="foot">v1.2.0 · 구매 체크·메모·직접 추가한 물건은 이 기기에 저장되고, 설정에서 구글 드라이브 자동 저장을 켜면 백업돼요</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="물건 추가"><span class="plus">＋</span>추가</button>
@@ -379,6 +418,30 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
       </div>
       <p class="set-hint">사진으로 제품을 읽고 검색할 때만 쓰여요. 키는 이 기기에만 저장되고 다른 곳으로 보내지 않아요. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio에서 키 받기</a></p>
       <p class="form-err" id="set-err" hidden></p>
+
+      <hr class="set-div">
+      <div class="drv-hd">
+        <span class="lab2"><span class="emoji">☁️</span>구글 드라이브 자동 저장</span>
+        <span class="ks-pill" id="drv-pill"><i></i><span id="drv-status-t">미설정</span></span>
+      </div>
+      <div class="fld">
+        <label class="lab" for="f-drive-url">Apps Script 웹앱 주소 <i class="opt">(/exec)</i></label>
+        <input type="text" id="f-drive-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+      </div>
+      <div class="fld">
+        <label class="lab" for="f-drive-pw">백업 비밀번호 <i class="opt">선택</i></label>
+        <div class="key-row">
+          <input type="password" id="f-drive-pw" placeholder="비워두어도 돼요" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+          <button type="button" class="key-eye" id="drive-eye" aria-label="비밀번호 보기" aria-pressed="false">보기</button>
+        </div>
+      </div>
+      <div class="drv-btns">
+        <button type="button" class="pbtn" id="btn-drive-save"><span class="emoji">☁️</span>지금 드라이브에 저장</button>
+        <button type="button" class="pbtn ghost" id="btn-drive-load">드라이브에서 불러오기</button>
+      </div>
+      <p class="drv-meta" id="drv-meta">아직 연결하지 않았어요</p>
+      <p class="drv-msg" id="drv-msg" role="status" aria-live="polite" hidden></p>
+      <p class="set-hint">주소를 저장해 두면 물건 추가·수정·삭제·체크·메모가 바뀔 때마다 1.5초 뒤 자동으로 저장되고, 앱을 새로 열 때 최신 백업을 불러와요. 앱을 지웠다 다시 깔아도 직접 추가한 물건·사진·체크·메모가 그대로 복원돼요. 백업 비밀번호는 비워두어도 되고, 첫 저장 때 넣은 비밀번호가 백업 파일에 걸려요(바꾸거나 없애려면 Apps Script 편집기에서 resetBackupPassword()를 한 번 실행). Apps Script 코드는 <a href="apps-script.gs" target="_blank" rel="noopener noreferrer">apps-script.gs</a>에 있어요.</p>
     </div>
     <div class="sheet-ft">
       <button type="button" class="btn ghost" data-setclose id="btn-set-close">닫기</button>
@@ -393,23 +456,40 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 <script>
 'use strict';
 /* ───────────────────────── 데이터 ───────────────────────── */
-const VERSION = 'v1.1.0';
+const VERSION = 'v1.2.0';
 const LS_CHECKED = 'jp_shop_checked_v1';   // { [id]: true }  — 구매 체크
 const LS_USER    = 'jp_shop_user_items_v1'; // [{id,cat,name,nameJa,sub,price,tip,img,created}] — 직접 추가한 물건
 const LS_MEMO    = 'jp_shop_memo_v1';      // { [id]: '메모' } — 내 메모
 const LS_KEY     = 'jp_shop_gemini_key_v1'; // 사용자가 넣은 Gemini API 키 (이 기기에만)
+const LS_DRIVE   = 'jp_shop_drive_v1';     // ☁️ 구글 드라이브 자동 저장 설정·상태 (이 기기에만)
 const SS_CITY    = 'jp_shop_city_v1';      // 이번 창에서 고른 도시(새로 열면 도쿄부터)
 const SS_OPEN    = 'jp_shop_open_v1';      // 이번 창에서 펼친/접은 섹션
+const SS_FILTER  = 'jp_shop_filter_v1';    // 이번 창에서 고른 보기 필터(새로 열면 전체)
 
 const CITIES = { tokyo:{name:'도쿄', ja:'東京', emoji:'🗼'}, fukuoka:{name:'후쿠오카', ja:'福岡', emoji:'🍜'} };
 const CATS = {
   kaldi:{name:'칼디', emoji:'☕'},
   donki:{name:'돈키호테', emoji:'🐧'},
   drug:{name:'드럭스토어', emoji:'💊'},
-  conv:{name:'편의점', emoji:'🏪'},
+  seven:{name:'세븐일레븐', emoji:'7️⃣'},
+  lawson:{name:'로손', emoji:'🏪'},
+  famima:{name:'패밀리마트', emoji:'🍙'},
+  muji:{name:'무인양품', emoji:'🧺'},
+  daiso:{name:'다이소', emoji:'💯'},
+  standard:{name:'스탠다드 프로덕츠', emoji:'🌿'},
+  uniqlo:{name:'유니클로', emoji:'👕'},
+  loft:{name:'로프트', emoji:'✏️'},
   etc:{name:'기타', emoji:'🎁', note:'기념품·잡화'}
 };
-const ORDER = ['kaldi','donki','drug','conv','etc'];
+const ORDER = ['kaldi','donki','drug','seven','lawson','famima','muji','daiso','standard','uniqlo','loft','etc'];
+/* v1.2.0 — 편의점 3사(seven·lawson·famima) 분리 전에 저장됐던 conv 항목은 기타(etc)로 옮겨 깨지지 않게 한다 */
+const LEGACY_CAT = { conv:'etc' };
+function normCat(c){
+  if(Object.prototype.hasOwnProperty.call(CATS, c)) return c;
+  if(LEGACY_CAT[c]) return LEGACY_CAT[c];
+  return 'etc';
+}
+const FILTERS = { all:'전체', todo:'살 것만', done:'샀어요' };
 
 /* 도시별 판매처 주요 지점·층수 (2026-12 웹 검색 기준)
    name = 칩에 보이는 이름 · q = 구글 지도 검색어(일본어 공식 매장명 + 도시) */
@@ -450,26 +530,106 @@ const BRANCHES = {
       {name:'마츠모토키요시 하카타역 치쿠시구치', q:'マツモトキヨシ 博多駅筑紫口店 福岡'}
     ]
   },
-  conv:{
+  seven:{
     tokyo:[
-      {name:'세븐일레븐 신주쿠 가부키초점', q:'セブン-イレブン 新宿東宝ビル店 東京'},
-      {name:'세븐일레븐 시부야역 동구점', q:'セブン-イレブン 渋谷駅東口店 東京'},
-      {name:'패밀리마트 시부야 미야마스자카시타점', q:'ファミリーマート 宮益坂下店 東京'}
+      {name:'세븐일레븐 신주쿠 가부키초 (도호빌딩)', q:'セブン-イレブン 新宿東宝ビル店 東京'},
+      {name:'세븐일레븐 시부야역 동구', q:'セブン-イレブン 渋谷駅東口店 東京'}
     ],
     fukuoka:[
-      {name:'세븐일레븐 하카타 나카스 오도리점', q:'セブン-イレブン 博多中洲大通り店 福岡'},
-      {name:'세븐일레븐 하카타구청점', q:'セブン-イレブン 博多区役所前店 福岡'},
-      {name:'세븐일레븐 하카타역 앞 3초메점', q:'セブン-イレブン 博多駅前3丁目店 福岡'}
+      {name:'세븐일레븐 하카타 나카스 오도리', q:'セブン-イレブン 博多中洲大通り店 福岡'},
+      {name:'세븐일레븐 하카타구청 앞', q:'セブン-イレブン 博多区役所前店 福岡'},
+      {name:'세븐일레븐 하카타역 앞 3초메', q:'セブン-イレブン 博多駅前3丁目店 福岡'}
+    ]
+  },
+  lawson:{
+    tokyo:[
+      {name:'로손 KITTE 마루노우치 (도쿄역)', q:'ローソン KITTE丸の内 東京'},
+      {name:'로손 시부야 도겐자카 위', q:'ローソン 渋谷道玄坂上 東京'},
+      {name:'로손 긴자 8초메', q:'ローソン 銀座八丁目 東京'}
+    ],
+    fukuoka:[
+      {name:'로손 하카타 (하카타역 앞)', q:'ローソン 博多 福岡'},
+      {name:'로손 덴진 지하상가', q:'ローソン 福岡天神地下街 福岡'},
+      {name:'로손 캐널시티 하카타', q:'ローソン キャナルシティ博多 福岡'}
+    ]
+  },
+  famima:{
+    tokyo:[
+      {name:'패밀리마트 신주쿠 3초메', q:'ファミリーマート 新宿三丁目店 東京'},
+      {name:'패밀리마트 긴자 마츠야도리', q:'ファミリーマート 銀座松屋通り店 東京'},
+      {name:'패밀리마트 시부야 크로스타워', q:'ファミリーマート 渋谷クロスタワー店 東京'}
+    ],
+    fukuoka:[
+      {name:'패밀리마트 하카타역 앞', q:'ファミリーマート 博多駅前店 福岡'},
+      {name:'패밀리마트 덴진 니시도리', q:'ファミリーマート 天神西通り店 福岡'},
+      {name:'패밀리마트 JR하카타시티', q:'ファミリーマート JR博多シティ店 福岡'}
+    ]
+  },
+  muji:{
+    tokyo:[
+      {name:'무인양품 긴자 (플래그십)', q:'無印良品 銀座 東京'},
+      {name:'무인양품 신주쿠', q:'無印良品 新宿 東京'},
+      {name:'무인양품 시부야 공원도리', q:'無印良品 渋谷公園通り店 東京'}
+    ],
+    fukuoka:[
+      {name:'MUJI 캐널시티 하카타', q:'MUJI キャナルシティ博多 福岡'},
+      {name:'무인양품 덴진 다이묘', q:'無印良品 天神大名店 福岡'},
+      {name:'무인양품 아뮤플라자 하카타', q:'無印良品 アミュプラザ博多 福岡'}
+    ]
+  },
+  daiso:{
+    tokyo:[
+      {name:'다이소 시부야 마크시티 1F', q:'DAISO 渋谷マークシティ店 東京'},
+      {name:'다이소 마로니에게이트 긴자 6F', q:'DAISO マロニエゲート銀座店 東京'},
+      {name:'다이소 하라주쿠', q:'DAISO 原宿店 東京'}
+    ],
+    fukuoka:[
+      {name:'DAISO 하카타 버스터미널 5F', q:'DAISO 博多バスターミナル店 福岡'},
+      {name:'DAISO 라시키 후쿠오카 덴진 9F', q:'DAISO ラシック福岡天神店 福岡'},
+      {name:'DAISO 이온 쇼퍼즈 후쿠오카 4F', q:'DAISO イオンショッパーズ福岡店 福岡'}
+    ]
+  },
+  standard:{
+    tokyo:[
+      {name:'스탠다드 프로덕츠 시부야 마크시티 1F', q:'Standard Products 渋谷マークシティ店 東京'},
+      {name:'스탠다드 프로덕츠 마로니에게이트 긴자 6F', q:'Standard Products マロニエゲート銀座店 東京'},
+      {name:'스탠다드 프로덕츠 빅카메라 신주쿠 히가시구치 8F', q:'Standard Products ビックカメラ新宿東口店 東京'}
+    ],
+    fukuoka:[
+      {name:'스탠다드 프로덕츠 하카타 버스터미널 5F', q:'Standard Products 博多バスターミナル店 福岡'},
+      {name:'스탠다드 프로덕츠 라시키 후쿠오카 덴진', q:'Standard Products ラシック福岡天神店 福岡'}
+    ]
+  },
+  uniqlo:{
+    tokyo:[
+      {name:'유니클로 긴자 (플래그십 12층)', q:'ユニクロ 銀座店 東京'},
+      {name:'유니클로 신주쿠 본점', q:'ユニクロ 新宿本店 東京'},
+      {name:'유니클로 시부야 도겐자카', q:'ユニクロ 渋谷道玄坂店 東京'}
+    ],
+    fukuoka:[
+      {name:'유니클로 덴진 (미나텐진)', q:'ユニクロ 天神店 福岡'},
+      {name:'유니클로 캐널시티 하카타', q:'ユニクロ キャナルシティ博多店 福岡'}
+    ]
+  },
+  loft:{
+    tokyo:[
+      {name:'시부야 로프트 (세이부 시부야점)', q:'渋谷ロフト 東京'},
+      {name:'긴자 로프트 (긴자 벨비아관)', q:'銀座ロフト 東京'},
+      {name:'신주쿠 3초메 로프트 (신주쿠 마루이 본관)', q:'新宿三丁目ロフト 東京'}
+    ],
+    fukuoka:[
+      {name:'덴진 로프트 (미나텐진 4F)', q:'天神ロフト 福岡'},
+      {name:'라라포토 후쿠오카 로프트 2F', q:'ららぽーと福岡ロフト 福岡'}
     ]
   },
   etc:{
     tokyo:[
       {name:'도쿄역 그란스타 1F', q:'グランスタ東京 東京駅'},
-      {name:'하네다공항 제3터미널 2F', q:'羽田空港 第3ターミナル'}
+      {name:'하네다공항 제3터미널 2F', q:'羽田空港 第3ターミナル 東京'}
     ],
     fukuoka:[
       {name:'JR 하카타시티 아뮤플라자', q:'アミュプラザ博多 福岡'},
-      {name:'후쿠오카공항 국제선 터미널 3F', q:'福岡空港 国際線ターミナル'}
+      {name:'후쿠오카공항 국제선 터미널 3F', q:'福岡空港 国際線ターミナル 福岡'}
     ]
   }
 };
@@ -479,7 +639,14 @@ const NEARBY = {
   kaldi:{label:'칼디 주변', q:'カルディコーヒーファーム'},
   donki:{label:'돈키호테 주변', q:'ドン・キホーテ'},
   drug:{label:'드럭스토어 주변', q:'マツモトキヨシ'},
-  conv:{label:'편의점 주변', q:'コンビニ'},
+  seven:{label:'세븐일레븐 주변', q:'セブン-イレブン'},
+  lawson:{label:'로손 주변', q:'ローソン'},
+  famima:{label:'패밀리마트 주변', q:'ファミリーマート'},
+  muji:{label:'무인양품 주변', q:'無印良品'},
+  daiso:{label:'다이소 주변', q:'ダイソー'},
+  standard:{label:'스탠다드 주변', q:'スタンダードプロダクツ'},
+  uniqlo:{label:'유니클로 주변', q:'ユニクロ'},
+  loft:{label:'로프트 주변', q:'ロフト'},
   etc:{label:'기념품 주변', q:'お土産'}
 };
 
@@ -517,12 +684,19 @@ if(!memos || typeof memos !== 'object') memos = {};
 let userItems = loadJSON(LS_USER, []);
 if(!Array.isArray(userItems)) userItems = [];
 userItems = userItems.filter(i => i && typeof i === 'object' && i.id && i.name);
+/* v1.2.0 마이그레이션: 예전 편의점(conv) 분류가 남아 있으면 기타(etc)로 옮기고, 모르는 분류도 기타로 */
+(function migrateCats(){
+  let changed = false;
+  userItems.forEach(it => { const c = normCat(it.cat); if(c !== it.cat){ it.cat = c; changed = true; } });
+  if(changed) saveJSON(LS_USER, userItems);
+})();
 
 function loadOpenOverride(){
   try{ const v = JSON.parse(ssGet(SS_OPEN) || '{}'); return (v && typeof v === 'object') ? v : {}; }catch(e){ return {}; }
 }
 const state = {
   city: ssGet(SS_CITY) === 'fukuoka' ? 'fukuoka' : 'tokyo',
+  filter: FILTERS[ssGet(SS_FILTER)] ? ssGet(SS_FILTER) : 'all',
   openOverride: loadOpenOverride(),
   showAll: {}
 };
@@ -554,13 +728,29 @@ function esc(s){
 }
 
 function hasItems(cat){ return allItems().some(i => i.cat === cat); }
+/* 필터(전체 | 살 것만 | 샀어요)에 따라 지금 보여 줄 항목 */
+function itemVisible(it){
+  if(state.filter === 'todo') return !checks[it.id];
+  if(state.filter === 'done') return !!checks[it.id];
+  return true;
+}
+function visibleItems(cat){ return allItems().filter(i => i.cat === cat && itemVisible(i)); }
 function isOpen(cat){
   if(Object.prototype.hasOwnProperty.call(state.openOverride, cat)) return !!state.openOverride[cat];
+  if(state.filter !== 'all') return visibleItems(cat).length > 0;   /* 필터 중에는 보여 줄 항목이 있는 섹션을 펼쳐서 */
   return hasItems(cat);
 }
 function setOpen(cat, open){
   state.openOverride[cat] = !!open;
   ssSet(SS_OPEN, JSON.stringify(state.openOverride));
+}
+function setFilter(f){
+  if(!FILTERS[f] || f === state.filter) return;
+  state.filter = f;
+  ssSet(SS_FILTER, f);
+  state.openOverride = {};
+  ssSet(SS_OPEN, '{}');
+  render();
 }
 
 /* 물건이 하나도 남지 않은 섹션은 기본값(접힘)으로 되돌린다 */
@@ -580,7 +770,7 @@ function renderItem(it){
   const memo = (memos[it.id] || '').trim();
   const ja = (it.nameJa || '').trim();
   const tip = (it.tip || '').trim();
-  const catEmoji = (CATS[it.cat] || CATS.etc).emoji;
+  const catEmoji = CATS[normCat(it.cat)].emoji;
   const thumb = it.img
     ? '<button class="thumb" type="button" data-photo="' + esc(it.id) + '" aria-label="' + esc(it.name) + ' 사진 크게 보기"><img src="' + esc(it.thumb || it.img) + '" alt="" loading="lazy"></button>'
     : '<span class="thumb ph" aria-hidden="true"><span class="emoji">' + catEmoji + '</span></span>';
@@ -603,13 +793,14 @@ function renderItem(it){
 
 function renderSection(cat){
   const c = CATS[cat];
-  const items = allItems().filter(i => i.cat === cat);
+  const allCat = allItems().filter(i => i.cat === cat);
+  const items = state.filter === 'all' ? allCat : allCat.filter(itemVisible);
   const branches = (BRANCHES[cat] && BRANCHES[cat][state.city]) || [];
   const open = isOpen(cat);
   const showAll = !!state.showAll[cat] || branches.length <= 2;
   const shown = showAll ? branches : branches.slice(0, 2);
-  const doneCat = items.filter(i => checks[i.id]).length;
-  const cntTxt = items.length ? (doneCat + '/' + items.length) : '0';
+  const doneCat = allCat.filter(i => checks[i.id]).length;
+  const cntTxt = allCat.length ? (doneCat + '/' + allCat.length) : '0';
   const meta = CITIES[state.city].name + ' ' + branches.length + '곳' + (c.note ? ' · ' + c.note : '');
 
   let chips = shown.map(b => '<a class="bchip" href="' + esc(mapUrl(b.q)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(b.name + ' 구글 지도에서 열기') + '">' + PIN_SVG + '<span>' + esc(b.name) + '</span>' + EXT_SVG + '</a>').join('');
@@ -631,7 +822,7 @@ function renderSection(cat){
     '<button class="sec-h" type="button" data-sec="' + cat + '" aria-expanded="' + open + '">' +
       '<span class="ico"><span class="emoji">' + c.emoji + '</span></span>' +
       '<span class="sec-t"><b>' + c.name + '</b><span class="sep">·</span><em>' + esc(meta) + '</em></span>' +
-      '<span class="cnt' + (items.length && doneCat === items.length ? ' all' : '') + '">' + cntTxt + '</span>' +
+      '<span class="cnt' + (allCat.length && doneCat === allCat.length ? ' all' : '') + '">' + cntTxt + '</span>' +
       '<svg class="chev" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.2l4 4 4-4"/></svg>' +
     '</button>' +
     '<div class="sec-b"><div class="bchips">' + chips + '</div>' + body + '</div>' +
@@ -655,7 +846,27 @@ function render(){
     ? items.map(it => '<i class="' + (checks[it.id] ? 'on' : '') + '"></i>').join('')
     : '<i></i>';
 
-  document.getElementById('secs').innerHTML = ORDER.map(renderSection).join('');
+  /* 전체 | 살 것만 | 샀어요 필터 칩 */
+  document.querySelectorAll('.fchip').forEach(b => {
+    const on = b.dataset.filter === state.filter;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const fcAll = document.getElementById('fc-all'); if(fcAll) fcAll.textContent = String(total);
+  const fcTodo = document.getElementById('fc-todo'); if(fcTodo) fcTodo.textContent = String(total - doneAll);
+  const fcDone = document.getElementById('fc-done'); if(fcDone) fcDone.textContent = String(doneAll);
+
+  let html;
+  if(state.filter === 'all'){
+    html = ORDER.map(renderSection).join('');
+  } else {
+    /* 필터 중에는 보여 줄 항목이 있는 섹션만 — 항목 0개 섹션은 숨겨서 한눈에 */
+    const cats = ORDER.filter(cat => visibleItems(cat).length > 0);
+    html = cats.length
+      ? cats.map(renderSection).join('')
+      : '<div class="fempty"><span class="emoji" aria-hidden="true">' + (state.filter === 'todo' ? '✅' : '🛍') + '</span><span>' + (state.filter === 'todo' ? '살 물건이 남아 있지 않아요.' : '아직 샀어요 표시한 물건이 없어요.') + '</span></div>';
+  }
+  document.getElementById('secs').innerHTML = html;
 }
 
 /* ───────────────────────── 동작 ───────────────────────── */
@@ -690,6 +901,7 @@ function toggleCheck(id){
   if(!findItem(id)) return;
   if(checks[id]) delete checks[id]; else checks[id] = true;
   saveJSON(LS_CHECKED, checks);
+  markLocalChange();
   render();
 }
 
@@ -817,7 +1029,7 @@ function openSheet(mode, id){
     btnCancel.hidden = false; btnDel.hidden = true;
     btnSave.textContent = '추가하기';
   } else if(mode === 'edit' && item && !isDefaultItem(item.id)){
-    formCat = item.cat;
+    formCat = normCat(item.cat);
     document.getElementById('sheet-title').textContent = '물건 수정';
     document.getElementById('f-name').value = item.name || '';
     document.getElementById('f-ja').value = item.nameJa || '';
@@ -839,7 +1051,7 @@ function openSheet(mode, id){
     document.getElementById('d-ja').hidden = !item.nameJa;
     document.getElementById('d-sub').textContent = item.sub || '';
     document.getElementById('d-price').textContent = item.price || '';
-    document.getElementById('d-cat').textContent = CATS[item.cat].emoji + ' ' + CATS[item.cat].name;
+    document.getElementById('d-cat').textContent = CATS[normCat(item.cat)].emoji + ' ' + CATS[normCat(item.cat)].name;
     const dTip = (item.tip || '').trim();
     document.getElementById('d-tip').hidden = !dTip;
     document.getElementById('d-tip-t').textContent = dTip;
@@ -937,6 +1149,7 @@ function saveSheet(){
       setOpen(formCat, true);
       closeSheet();
       render();
+      markLocalChange();
       toast('물건을 추가했어요');
       const el = document.querySelector('.item[data-id="' + id + '"]');
       if(el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
@@ -944,7 +1157,7 @@ function saveSheet(){
       const idx = userItems.findIndex(i => i.id === editId);
       if(idx < 0){ closeSheet(); return; }
       const next = userItems.slice();
-      next[idx] = Object.assign({}, next[idx], { cat: formCat, name: name, nameJa: nameJa, sub: sub, price: price, tip: tip, img: formPhoto || '' });
+      next[idx] = Object.assign({}, next[idx], { cat: formCat, name: name, nameJa: nameJa, sub: sub, price: price, tip: tip, img: formPhoto || '', updatedAt: new Date().toISOString() });
       if(!saveJSON(LS_USER, next)){
         showErr('이 기기의 저장 공간이 부족해 저장하지 못했어요. 사진을 빼거나 다른 사진으로 다시 시도해 주세요.');
         return;
@@ -954,6 +1167,7 @@ function saveSheet(){
       tidyEmptySections();
       closeSheet();
       render();
+      markLocalChange();
       toast('수정했어요');
     }
   } else if(sheetMode === 'memo' && editId){
@@ -962,6 +1176,7 @@ function saveSheet(){
     saveJSON(LS_MEMO, memos);
     closeSheet();
     render();
+    markLocalChange();
     toast(note ? '메모를 저장했어요' : '메모를 지웠어요');
   }
 }
@@ -995,6 +1210,7 @@ function onDeleteClick(){
   tidyEmptySections();
   closeSheet();
   render();
+  markLocalChange();
   toast('삭제했어요');
 }
 
@@ -1027,13 +1243,13 @@ const AI_PROMPT = [
   '너는 일본 여행 쇼핑을 돕는 도우미야. 사진은 일본 매장 진열대·상품 패키지·가격표·캡처 중 하나야.',
   '사진 속 글자(제품명·패키지·가격표)를 읽고, 필요하면 구글 검색으로 일본 공식 제품명·가격·판매처를 확인해서 아래 JSON 객체 하나만 출력해.',
   '설명·인사·마크다운 없이 { 로 시작해서 } 로 끝내.',
-  '{"name":"한국어 공식 제품명","nameJa":"일본어 공식 제품명","sub":"영문명 또는 용량·수량 요약","price":"¥000","cat":"kaldi|donki|drug|conv|etc","tip":"확인된 구매 팁 (짧은 1~3줄)"}',
+  '{"name":"한국어 공식 제품명","nameJa":"일본어 공식 제품명","sub":"영문명 또는 용량·수량 요약","price":"¥000","cat":"kaldi|donki|drug|seven|lawson|famima|muji|daiso|standard|uniqlo|loft|etc","tip":"확인된 구매 팁 (짧은 1~3줄)"}',
   '규칙:',
   '- name: 정확한 한국어 공식 제품명 (예: "스위츠 & 캔디 초콜릿 크림즈 (바닐라)")',
   '- nameJa: 정확한 일본어 공식 제품명',
   '- sub: 영문명 / 용량·수량 요약 (예: "Belgian Chocolate Creams Vanilla · 100g")',
   '- price: 일본 판매 가격 (예: "¥645"). 확실하지 않으면 빈 문자열 ""',
-  '- cat: 이 제품을 사기 좋은 판매처 하나만 — kaldi(칼디) | donki(돈키호테) | drug(드럭스토어) | conv(편의점) | etc(기타)',
+  '- cat: 이 제품을 사기 좋은 판매처 하나만 — kaldi(칼디) | donki(돈키호테) | drug(드럭스토어) | seven(세븐일레븐) | lawson(로손) | famima(패밀리마트) | muji(무인양품) | daiso(다이소) | standard(스탠다드 프로덕츠) | uniqlo(유니클로) | loft(로프트) | etc(기타)',
   '- tip: 검색·사진에서 확인된 구매 팁 (판매처 가격 비교, 구매 수량 제한, 보관법 등). 길면 짧은 1~3줄로 나눠 쓰고 줄바꿈은 \\n 으로 넣어. 없으면 ""',
   '- 사진이나 검색으로 확실하지 않은 값은 지어내지 말고 빈 문자열 ""로 둬.'
 ].join('\n');
@@ -1291,11 +1507,25 @@ function applyAiResult(o){
   const price = normPrice(aiStr(o.price).slice(0, 40));
   /* 구매 팁: 줄바꿈은 살리고 한 줄 안의 공백·빈 줄만 정리, 최대 240자 */
   const tip = aiStr(o.tip).replace(/\r\n?/g, '\n').split('\n').map(s => s.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n').slice(0, 240);
-  let cat = aiStr(o.cat).toLowerCase();
-  if(cat === 'konbini' || cat === 'convenience' || cat === 'convenience store') cat = 'conv';
-  if(cat === 'don_quijote' || cat === 'don quijote' || cat === 'donkiho-te' || cat === 'don quixote') cat = 'donki';
-  if(cat === 'drugstore' || cat === 'drug store' || cat === 'matsumoto' || cat === 'matsukiyo') cat = 'drug';
-  if(cat === 'kaldi coffee farm' || cat === 'caldi') cat = 'kaldi';
+  let cat = aiStr(o.cat).toLowerCase().replace(/\s+/g, ' ').trim();
+  /* v1.2.0 — 판매처 12종 키 + 흔한 동의어·일본어·한국어 이름을 새 키로 맞춘다 */
+  const CAT_ALIAS = {
+    '7-eleven':'seven', '7eleven':'seven', 'seven eleven':'seven', 'seven-eleven':'seven', 'セブン-イレブン':'seven', 'セブンイレブン':'seven', '세븐일레븐':'seven', '세븐-일레븐':'seven',
+    'ローソン':'lawson', '로손':'lawson',
+    'family mart':'famima', 'familymart':'famima', 'family-mart':'famima', 'ファミリーマート':'famima', '패밀리마트':'famima', '패밀리 마트':'famima',
+    '無印良品':'muji', '무인양품':'muji', '무인 양품':'muji',
+    'ダイソー':'daiso', '다이소':'daiso', '100엔샵':'daiso',
+    'standardproducts':'standard', 'standard products':'standard', 'スタンダードプロダクツ':'standard', '스탠다드 프로덕츠':'standard', '스탠다드프로덕츠':'standard',
+    'ユニクロ':'uniqlo', '유니클로':'uniqlo',
+    'ロフト':'loft', '로프트':'loft',
+    'don_quijote':'donki', 'don quijote':'donki', 'donquijote':'donki', 'donkiho-te':'donki', 'don quixote':'donki', 'ドン・キホーテ':'donki', 'ドンキ':'donki', '돈키호테':'donki',
+    'drugstore':'drug', 'drug store':'drug', 'matsumoto':'drug', 'matsukiyo':'drug', 'マツモトキヨシ':'drug', '드럭스토어':'drug',
+    'kaldi coffee farm':'kaldi', 'caldi':'kaldi', 'カルディ':'kaldi', '칼디':'kaldi',
+    /* 예전 편의점(conv) 분류는 브랜드를 알 수 없으니 기타로 (저장된 conv 항목 마이그레이션과 같게) */
+    'conv':'etc', 'konbini':'etc', 'convenience':'etc', 'convenience store':'etc', 'コンビニ':'etc', '편의점':'etc',
+    'other':'etc', '기타':'etc'
+  };
+  if(Object.prototype.hasOwnProperty.call(CAT_ALIAS, cat)) cat = CAT_ALIAS[cat];
   let filled = 0;
   const setField = (id, v) => {
     if(!v) return;
@@ -1384,7 +1614,7 @@ async function runAiFill(){
   }
 }
 
-/* ───────────────────────── 설정 시트: Gemini API 키 ───────────────────────── */
+/* ───────────────────────── 설정 시트: Gemini API 키 · ☁️ 구글 드라이브 ───────────────────────── */
 let keyArmedAt = 0;
 function setKeyErr(msg){
   const el = document.getElementById('set-err');
@@ -1398,27 +1628,33 @@ function resetKeyDel(){
   b.classList.remove('arm');
   b.textContent = '삭제';
 }
+function updateGearUi(){
+  const gear = document.getElementById('btn-settings');
+  if(!gear) return;
+  const on = !!gemKey() || driveConfigured();
+  gear.classList.toggle('on', on);
+  gear.setAttribute('aria-label', on ? '설정 (연결됨)' : '설정 (미설정)');
+}
 function keyStatusUi(){
   const k = gemKey();
   const pill = document.getElementById('key-pill');
   const t = document.getElementById('key-status-t');
   const mask = document.getElementById('key-mask');
   const del = document.getElementById('btn-key-del');
-  const gear = document.getElementById('btn-settings');
   const inp = document.getElementById('f-key');
   pill.classList.toggle('on', !!k);
   t.textContent = k ? '연결됨' : '미설정';
   mask.hidden = !k;
   mask.textContent = k ? ('저장된 키 ' + gemKeyMask(k)) : '';
   del.hidden = !k;
-  gear.classList.toggle('on', !!k);
-  gear.setAttribute('aria-label', k ? '설정 (Gemini API 키 연결됨)' : '설정 (Gemini API 키 미설정)');
   inp.placeholder = k ? '새 키를 붙여넣으면 바뀌어요' : 'AIza… Gemini API 키';
   refreshAiBox();
+  updateGearUi();
 }
 function openSettings(){
   resetKeyDel();
   setKeyErr('');
+  setDriveMsg('', '');
   const inp = document.getElementById('f-key');
   inp.value = '';
   inp.type = 'password';
@@ -1426,8 +1662,17 @@ function openSettings(){
   eye.textContent = '보기';
   eye.setAttribute('aria-pressed', 'false');
   eye.setAttribute('aria-label', '키 보기');
+  document.getElementById('f-drive-url').value = drive.url || '';
+  const dpw = document.getElementById('f-drive-pw');
+  dpw.value = drive.pw || '';
+  dpw.type = 'password';
+  const deye = document.getElementById('drive-eye');
+  deye.textContent = '보기';
+  deye.setAttribute('aria-pressed', 'false');
+  deye.setAttribute('aria-label', '비밀번호 보기');
   document.getElementById('set-sheet').hidden = false;
   keyStatusUi();
+  driveUi();
   syncScrollLock();
   const sc = document.querySelector('#set-sheet .sheet');
   if(sc) sc.scrollTop = 0;
@@ -1436,6 +1681,7 @@ function closeSettings(){
   document.getElementById('set-sheet').hidden = true;
   resetKeyDel();
   setKeyErr('');
+  setDriveMsg('', '');
   document.getElementById('f-key').value = '';
   syncScrollLock();
   if(pendingAiAfterKey){
@@ -1443,27 +1689,35 @@ function closeSettings(){
     if(!sheetEl.hidden && formPhoto && (sheetMode === 'add' || sheetMode === 'edit') && gemKey()) runAiFill();
   }
 }
-function saveKey(){
-  const inp = document.getElementById('f-key');
-  const v = inp.value.trim();
-  if(!v){
-    if(gemKey()){ setKeyErr(''); toast('저장된 키를 그대로 써요'); closeSettings(); return; }
-    setKeyErr('API 키를 입력해 주세요.');
-    inp.focus();
-    return;
-  }
-  if(/\s/.test(v)){ setKeyErr('API 키에 공백이 들어갔어요. 다시 확인해 주세요.'); return; }
-  if(v.length < 16){ setKeyErr('API 키가 너무 짧아요. 전체 키를 붙여넣어 주세요.'); return; }
-  if(!gemKeySet(v)){ setKeyErr('이 기기에 키를 저장하지 못했어요. 저장 공간을 확인해 주세요.'); return; }
-  inp.value = '';
-  inp.type = 'password';
-  const eye = document.getElementById('key-eye');
-  eye.textContent = '보기';
-  eye.setAttribute('aria-pressed', 'false');
-  eye.setAttribute('aria-label', '키 보기');
+/* 설정 저장 — Gemini 키(비우면 기존 키 그대로) + 드라이브 주소·비밀번호를 한 번에 */
+async function saveSettings(){
   setKeyErr('');
-  keyStatusUi();
-  toast('API 키를 저장했어요');
+  const keyInp = document.getElementById('f-key');
+  const kv = keyInp.value.trim();
+  if(kv){
+    if(/\s/.test(kv)){ setKeyErr('API 키에 공백이 들어갔어요. 다시 확인해 주세요.'); return; }
+    if(kv.length < 16){ setKeyErr('API 키가 너무 짧아요. 전체 키를 붙여넣어 주세요.'); return; }
+    if(!gemKeySet(kv)){ setKeyErr('이 기기에 키를 저장하지 못했어요. 저장 공간을 확인해 주세요.'); return; }
+    keyInp.value = '';
+    keyInp.type = 'password';
+    const eye = document.getElementById('key-eye');
+    eye.textContent = '보기';
+    eye.setAttribute('aria-pressed', 'false');
+    eye.setAttribute('aria-label', '키 보기');
+    keyStatusUi();
+  }
+  const beforeUrl = drive.url;
+  const r = commitDriveFields();
+  if(!r.ok){ setKeyErr(r.err); const u = document.getElementById('f-drive-url'); if(u) u.focus(); return; }
+  if(driveConfigured()){
+    const fresh = (beforeUrl !== drive.url) || !drive.connected || !!drive.lastErr;
+    if(fresh){
+      const j = await driveVerify(true);
+      /* 처음 연결한 드라이브에 이미 백업이 있으면 그대로 불러와 합친다 */
+      if(j && j.ok && j.hasBackup && beforeUrl !== drive.url) await driveSyncAuto({ manual:false });
+    }
+  }
+  toast(r.cleared ? '드라이브 연동을 해제했어요' : '설정을 저장했어요');
 }
 function onKeyDeleteClick(){
   const btn = document.getElementById('btn-key-del');
@@ -1494,6 +1748,448 @@ function toggleKeyEye(){
   eye.setAttribute('aria-pressed', show ? 'true' : 'false');
   eye.setAttribute('aria-label', show ? '키 숨기기' : '키 보기');
 }
+function toggleDriveEye(){
+  const inp = document.getElementById('f-drive-pw');
+  const eye = document.getElementById('drive-eye');
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  eye.textContent = show ? '숨기기' : '보기';
+  eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+  eye.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
+}
+
+/* ── 설정 시트 안 드라이브 버튼: 입력칸을 먼저 반영한 뒤 저장/불러오기 ── */
+async function onDriveSaveClick(){
+  setKeyErr('');
+  setDriveMsg('', '');
+  const r = commitDriveFields();
+  if(!r.ok){ setDriveMsg('bad', r.err); return; }
+  if(!driveConfigured()){ setDriveMsg('bad', 'Apps Script 웹앱 주소를 먼저 입력해 주세요.'); return; }
+  await drivePushNow(true);
+}
+async function onDriveLoadClick(){
+  setKeyErr('');
+  setDriveMsg('', '');
+  const r = commitDriveFields();
+  if(!r.ok){ setDriveMsg('bad', r.err); return; }
+  if(!driveConfigured()){ setDriveMsg('bad', 'Apps Script 웹앱 주소를 먼저 입력해 주세요.'); return; }
+  await driveSyncAuto({ manual:true });
+}
+
+/* ───────────────────────── ☁️ 구글 드라이브 자동 저장 · 복원 ─────────────────────────
+   Apps Script 웹앱(/exec) 하나를 백업 저장소로 쓴다. (Apps Script 코드: 저장소의 apps-script.gs)
+   · 저장: fetch(url, {method:'POST', mode:'no-cors', body: JSON.stringify({action:'push', pw, savedAt, data})})
+           → no-cors 라 응답을 읽지 못하므로, 보낸 뒤 ping 으로 저장 시각을 확인한다.
+   · 불러오기: GET ?action=pull&pw=… 을 fetch(CORS) 로 먼저 시도, 실패하면 JSONP(script 태그)로 폴백.
+   · data = { checks, memos, userItems } — 사진(base64)은 userItems[].img 에 들어 있다.
+   · 비밀번호는 이 기기에만 저장하고, 요청에는 SHA-256 해시('sha256:…')만 보낸다 (백업 파일에는 해시가 저장됨).
+   · 물건 추가·수정·삭제·체크·메모가 바뀌면 1.5초 디바운스로 자동 저장, 앱을 새로 열면 최신 백업을 안전하게 병합·복원. */
+const DRIVE_DEBOUNCE = 1500;
+function driveDefault(){ return { url:'', pw:'', lastSaveAt:0, lastLoadAt:0, lastSyncAt:0, lastLocalChangeAt:0, connected:false, lastErr:'' }; }
+let drive = loadJSON(LS_DRIVE, null);
+if(!drive || typeof drive !== 'object') drive = {};
+drive = Object.assign(driveDefault(), drive);
+if(typeof drive.url !== 'string') drive.url = '';
+if(typeof drive.pw !== 'string') drive.pw = '';
+function driveConfigured(){ return !!drive.url; }
+function saveDrive(){ saveJSON(LS_DRIVE, drive); }
+
+function fmtWhen(ms){
+  if(!ms) return '';
+  const d = new Date(ms);
+  const p = n => (n < 10 ? '0' : '') + n;
+  return (d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function driveErrText(code){
+  if(code === 'password') return '백업 비밀번호가 맞지 않아요. 백업을 처음 저장할 때 정한 비밀번호를 적어 주세요.';
+  if(code === 'too_big') return '사진이 너무 많아 백업이 커요(6MB 넘음). 사진을 조금 줄여 주세요.';
+  if(code === 'unconfirmed') return '저장을 보냈는데 드라이브에서 확인되지 않았어요. 잠시 뒤 다시 시도해 주세요.';
+  return '드라이브에 연결하지 못했어요. 주소와 인터넷 연결을 확인해 주세요.';
+}
+function setDriveMsg(kind, text){
+  const el = document.getElementById('drv-msg');
+  if(!el) return;
+  if(!text){ el.hidden = true; el.textContent = ''; el.className = 'drv-msg'; return; }
+  el.className = 'drv-msg ' + (kind || '');
+  el.textContent = text;
+  el.hidden = false;
+}
+let driveBusy = '';   /* '' | 'save' | 'load' | 'ping' */
+function driveStateText(){
+  if(!driveConfigured()) return '미설정';
+  if(driveBusy === 'save') return '저장 중…';
+  if(driveBusy === 'load') return '불러오는 중…';
+  if(driveBusy === 'ping') return '확인 중…';
+  if(drive.lastErr === 'password') return '비밀번호 오류';
+  if(drive.lastErr) return '연결 오류';
+  if(drive.connected) return '연결됨';
+  return '확인 필요';
+}
+function driveUi(){
+  const pill = document.getElementById('drv-pill');
+  if(!pill) return;
+  const on = driveConfigured() && drive.connected && !drive.lastErr;
+  pill.classList.toggle('on', on);
+  pill.classList.toggle('bad', driveConfigured() && !!drive.lastErr);
+  document.getElementById('drv-status-t').textContent = driveStateText();
+  const meta = document.getElementById('drv-meta');
+  const bits = [];
+  if(driveConfigured()){
+    bits.push('마지막 저장 ' + (drive.lastSaveAt ? fmtWhen(drive.lastSaveAt) : '없음'));
+    if(drive.lastLoadAt) bits.push('마지막 복원 ' + fmtWhen(drive.lastLoadAt));
+  }
+  meta.textContent = bits.length ? bits.join(' · ') : '아직 연결하지 않았어요';
+  const bs = document.getElementById('btn-drive-save');
+  const bl = document.getElementById('btn-drive-load');
+  if(bs) bs.disabled = !!driveBusy;
+  if(bl) bl.disabled = !!driveBusy;
+  updateGearUi();
+}
+
+/* 비밀번호 → 요청용 토큰(SHA-256 해시). crypto.subtle 이 없는 환경은 간단 해시로 대체 */
+async function sha256Hex(str){
+  try{
+    if(window.crypto && crypto.subtle && window.TextEncoder){
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return 'sha256:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  }catch(e){}
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for(let i = 0; i < str.length; i++){
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+    h2 = Math.imul(h2 + c, 2246822519) >>> 0;
+  }
+  return 'fnv' + ('00000000' + h1.toString(16)).slice(-8) + ('00000000' + h2.toString(16)).slice(-8);
+}
+async function driveTokenFor(pw){
+  pw = String(pw || '');
+  if(!pw) return '';
+  return await sha256Hex(pw);
+}
+
+function qsOf(obj){
+  return Object.keys(obj).filter(k => obj[k] !== undefined && obj[k] !== null)
+    .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(obj[k])).join('&');
+}
+function driveUrlWith(params){
+  const base = drive.url;
+  return base + (base.indexOf('?') >= 0 ? '&' : '?') + qsOf(params);
+}
+
+/* GET: CORS fetch 우선 → 실패하면 JSONP(script 태그) 폴백 */
+async function fetchDriveJson(params, timeoutMs){
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = setTimeout(() => { if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, timeoutMs || 9000);
+  try{
+    const opts = ctrl ? { method:'GET', cache:'no-store', signal: ctrl.signal } : { method:'GET', cache:'no-store' };
+    const res = await fetch(driveUrlWith(params), opts);
+    if(!res || !res.ok) throw new Error('http');
+    const txt = await res.text();
+    const j = JSON.parse(txt);
+    if(!j || typeof j !== 'object') throw new Error('bad');
+    return j;
+  } finally { clearTimeout(timer); }
+}
+let driveJpSeq = 0;
+function driveJsonp(params, timeoutMs){
+  return new Promise((resolve, reject) => {
+    const cb = '__jpDrive' + (++driveJpSeq) + '_' + Date.now().toString(36);
+    const s = document.createElement('script');
+    let done = false;
+    function finish(err, data){
+      if(done) return;
+      done = true;
+      clearTimeout(timer);
+      try{ delete window[cb]; }catch(e){ try{ window[cb] = undefined; }catch(e2){} }
+      if(s.parentNode) s.parentNode.removeChild(s);
+      if(err) reject(err); else resolve(data);
+    }
+    const timer = setTimeout(() => finish(new Error('timeout')), timeoutMs || 11000);
+    window[cb] = (data) => {
+      if(data && typeof data === 'object') finish(null, data);
+      else finish(new Error('bad'));
+    };
+    s.onerror = () => finish(new Error('jsonp'));
+    s.src = driveUrlWith(Object.assign({}, params, { callback: cb }));
+    s.async = true;
+    document.head.appendChild(s);
+  });
+}
+async function driveGet(params){
+  try{ return await fetchDriveJson(params); }
+  catch(e){
+    try{ return await driveJsonp(params); }
+    catch(e2){ throw Object.assign(new Error('network'), { code:'network' }); }
+  }
+}
+async function drivePingNow(){
+  const token = await driveTokenFor(drive.pw);
+  const params = { action:'ping' };
+  if(token) params.pw = token;
+  const j = await driveGet(params);
+  if(!j || j.ok !== true) throw Object.assign(new Error('ping'), { code:'network' });
+  return j;
+}
+async function drivePullNow(){
+  const token = await driveTokenFor(drive.pw);
+  const params = { action:'pull' };
+  if(token) params.pw = token;
+  return await driveGet(params);
+}
+
+/* 주소·비밀번호 입력칸 → drive 설정에 반영 */
+function driveUrlError(u){
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(\?[^#]*)?$/.test(u)){
+    return 'Apps Script 웹앱 주소를 확인해 주세요. https://script.google.com/macros/s/…/exec 형태예요.';
+  }
+  return '';
+}
+function commitDriveFields(){
+  const url = document.getElementById('f-drive-url').value.trim();
+  const pw = document.getElementById('f-drive-pw').value;
+  if(!url){
+    if(pw.trim()) return { ok:false, err:'드라이브 웹앱 주소를 입력해 주세요.' };
+    if(drive.url){
+      drive = Object.assign(driveDefault(), { lastSaveAt: drive.lastSaveAt, lastLoadAt: drive.lastLoadAt });
+      saveDrive(); driveUi();
+      return { ok:true, cleared:true };
+    }
+    return { ok:true, cleared:false };
+  }
+  const err = driveUrlError(url);
+  if(err) return { ok:false, err: err };
+  if(url !== drive.url){
+    /* 주소가 바뀌면 다른 백업 저장소 — 동기화 시각도 새로 */
+    drive = Object.assign(driveDefault(), { url: url, pw: pw });
+    saveDrive();
+  } else if(pw !== drive.pw){
+    drive.pw = pw; drive.connected = false; drive.lastErr = ''; saveDrive();
+  }
+  driveUi();
+  return { ok:true, cleared:false };
+}
+
+/* 연결 확인(ping) — 비밀번호 일치 여부·백업 유무 확인 */
+async function driveVerify(showMsg){
+  if(!driveConfigured()) return { ok:false };
+  driveBusy = 'ping'; driveUi();
+  try{
+    const j = await drivePingNow();
+    drive.connected = true; drive.lastErr = '';
+    if(j.pwRequired && !j.authorized){
+      drive.connected = false; drive.lastErr = 'password';
+      if(showMsg) setDriveMsg('bad', driveErrText('password'));
+    } else if(showMsg){
+      if(j.hasBackup) setDriveMsg('ok', '드라이브에 연결됐어요 · 백업 ' + fmtWhen(j.savedAt));
+      else setDriveMsg('ok', '드라이브에 연결됐어요 · 아직 백업이 없어요');
+    }
+    driveBusy = ''; saveDrive(); driveUi();
+    return Object.assign({ ok:true }, j);
+  }catch(e){
+    drive.connected = false; drive.lastErr = 'network';
+    driveBusy = ''; saveDrive(); driveUi();
+    if(showMsg) setDriveMsg('bad', driveErrText('network'));
+    return { ok:false, code:'network' };
+  }
+}
+
+/* ── 백업 데이터 정리·병합 ── */
+function dataSnapshot(){
+  return { checks: Object.assign({}, checks), memos: Object.assign({}, memos), userItems: userItems.map(it => Object.assign({}, it)) };
+}
+function hasAnyData(d){
+  return !!(d && ((d.userItems && d.userItems.length) || Object.keys(d.checks || {}).length || Object.keys(d.memos || {}).length));
+}
+function normData(raw){
+  const out = { checks:{}, memos:{}, userItems:[] };
+  if(!raw || typeof raw !== 'object') return out;
+  if(raw.checks && typeof raw.checks === 'object') Object.keys(raw.checks).forEach(k => { if(raw.checks[k]) out.checks[k] = true; });
+  if(raw.memos && typeof raw.memos === 'object') Object.keys(raw.memos).forEach(k => { if(typeof raw.memos[k] === 'string' && raw.memos[k]) out.memos[k] = raw.memos[k]; });
+  if(Array.isArray(raw.userItems)){
+    const seen = {};
+    raw.userItems.forEach(it => {
+      if(!it || typeof it !== 'object' || !it.id || !it.name || seen[it.id]) return;
+      seen[it.id] = true;
+      const cp = {
+        id: String(it.id), cat: normCat(it.cat), name: String(it.name),
+        nameJa: typeof it.nameJa === 'string' ? it.nameJa : '',
+        sub: typeof it.sub === 'string' ? it.sub : '',
+        price: typeof it.price === 'string' ? it.price : '',
+        tip: typeof it.tip === 'string' ? it.tip : '',
+        img: typeof it.img === 'string' ? it.img : '',
+        created: typeof it.created === 'string' ? it.created : ''
+      };
+      if(it.updatedAt) cp.updatedAt = String(it.updatedAt);
+      out.userItems.push(cp);
+    });
+  }
+  return out;
+}
+function canonData(d){
+  const n = normData(d);
+  const ck = {}; Object.keys(n.checks).sort().forEach(k => { ck[k] = true; });
+  const mm = {}; Object.keys(n.memos).sort().forEach(k => { mm[k] = n.memos[k]; });
+  const ui = n.userItems.slice().sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return JSON.stringify({ c: ck, m: mm, u: ui });
+}
+/* 같은 항목 id 는 더 최근에 바뀐 쪽(updatedAt·created)이 이기고, 체크는 합집합, 메모는 비어 있지 않은 쪽 */
+function mergeData(local, remote){
+  const byId = {};
+  const order = [];
+  const put = (it) => { if(!byId[it.id]) order.push(it.id); byId[it.id] = it; };
+  (remote.userItems || []).forEach(put);
+  (local.userItems || []).forEach(it => {
+    const r = byId[it.id];
+    if(!r){ put(it); return; }
+    const lt = Date.parse(it.updatedAt || it.created || '') || 0;
+    const rt = Date.parse(r.updatedAt || r.created || '') || 0;
+    if(lt >= rt) byId[it.id] = it;
+  });
+  const ck = Object.assign({}, remote.checks || {});
+  Object.keys(local.checks || {}).forEach(k => { if(local.checks[k]) ck[k] = true; });
+  const mm = Object.assign({}, remote.memos || {});
+  Object.keys(local.memos || {}).forEach(k => { if(local.memos[k]) mm[k] = local.memos[k]; });
+  return { checks: ck, memos: mm, userItems: order.map(id => byId[id]) };
+}
+function applyData(d){
+  checks = Object.assign({}, d.checks || {});
+  memos = Object.assign({}, d.memos || {});
+  userItems = (d.userItems || []).map(it => Object.assign({}, it));
+  saveJSON(LS_CHECKED, checks); saveJSON(LS_MEMO, memos); saveJSON(LS_USER, userItems);
+  state.openOverride = {};
+  ssSet(SS_OPEN, '{}');
+  render();
+}
+
+/* ── 자동 저장(1.5초 디바운스) ── */
+let autoPushTimer = 0;
+function scheduleAutoPush(delay){
+  if(!driveConfigured()) return;
+  clearTimeout(autoPushTimer);
+  autoPushTimer = setTimeout(() => { autoPushTimer = 0; drivePushNow(false); }, (delay == null) ? DRIVE_DEBOUNCE : delay);
+}
+function markLocalChange(){
+  drive.lastLocalChangeAt = Date.now();
+  saveDrive();
+  scheduleAutoPush(DRIVE_DEBOUNCE);
+}
+
+/* 저장(POST no-cors) — manual 이면 ping 으로 저장 시각·비밀번호까지 확인 */
+async function drivePushNow(manual){
+  if(!driveConfigured()) return { ok:false, code:'noconf' };
+  if(driveBusy){
+    if(manual) setDriveMsg('bad', '다른 드라이브 작업 중이에요. 잠시 뒤 다시 눌러 주세요.');
+    else scheduleAutoPush(800);
+    return { ok:false, code:'busy' };
+  }
+  driveBusy = 'save'; driveUi();
+  if(manual) setDriveMsg('', '');
+  const savedAt = Date.now();
+  const token = await driveTokenFor(drive.pw);
+  const body = JSON.stringify({ action:'push', pw: token, savedAt: savedAt, sentAt: savedAt, data: dataSnapshot() });
+  try{
+    if(body.length > 6 * 1024 * 1024) throw Object.assign(new Error('too_big'), { code:'too_big' });
+    await fetch(drive.url, { method:'POST', mode:'no-cors', body: body });
+  }catch(e){
+    driveBusy = '';
+    drive.lastErr = (e && e.code === 'too_big') ? 'too_big' : 'network';
+    if(drive.lastErr !== 'too_big') drive.connected = false;
+    saveDrive(); driveUi();
+    if(manual){ setDriveMsg('bad', driveErrText(drive.lastErr)); toast('드라이브에 저장하지 못했어요'); }
+    return { ok:false, code: drive.lastErr };
+  }
+  /* no-cors 라 응답은 못 읽지만 보낸 시각을 마지막 저장 시각으로 둔다 */
+  drive.lastSaveAt = savedAt;
+  drive.lastSyncAt = Math.max(Number(drive.lastSyncAt) || 0, savedAt);
+  drive.connected = true; drive.lastErr = '';
+  if(manual){
+    try{
+      const j = await drivePingNow();
+      if(j.pwRequired && !j.authorized){ drive.connected = false; drive.lastErr = 'password'; }
+      else if(j.hasBackup && Number(j.savedAt) >= savedAt - 5){
+        drive.lastSaveAt = Number(j.savedAt); drive.lastSyncAt = Math.max(drive.lastSyncAt, Number(j.savedAt)); drive.lastErr = '';
+      } else drive.lastErr = 'unconfirmed';
+    }catch(e){ /* ping 실패는 저장 요청 자체와 별개 */ }
+  }
+  driveBusy = ''; saveDrive(); driveUi();
+  if(manual){
+    if(drive.lastErr){ setDriveMsg('bad', driveErrText(drive.lastErr)); toast('드라이브에 저장을 확인하지 못했어요'); }
+    else { setDriveMsg('ok', '드라이브에 저장했어요 · ' + fmtWhen(drive.lastSaveAt)); toast('드라이브에 저장했어요'); }
+  }
+  return { ok: !drive.lastErr, code: drive.lastErr || '' };
+}
+
+/* 원격 백업을 이 기기 데이터와 안전하게 병합·복원 */
+function applyRemoteResult(res, opts){
+  opts = opts || {};
+  const remoteSavedAt = Number(res.savedAt) || Date.now();
+  const remoteN = normData(res.data);
+  const localN = normData(dataSnapshot());
+  const localHas = hasAnyData(localN);
+  const mergedN = localHas ? normData(mergeData(localN, remoteN)) : remoteN;
+  const mergedJson = canonData(mergedN);
+  const localJson = canonData(localN);
+  const remoteJson = canonData(remoteN);
+  let changedLocal = false;
+  if(mergedJson !== localJson){ applyData(mergedN); changedLocal = true; }
+  const needPush = mergedJson !== remoteJson;
+  drive.lastLoadAt = remoteSavedAt;
+  drive.lastSyncAt = Math.max(Number(drive.lastSyncAt) || 0, remoteSavedAt);
+  drive.connected = true; drive.lastErr = '';
+  if(needPush){ drive.lastLocalChangeAt = Date.now(); saveDrive(); scheduleAutoPush(500); }
+  else saveDrive();
+  driveUi();
+  return { changedLocal: changedLocal, needPush: needPush, remoteSavedAt: remoteSavedAt };
+}
+
+/* 불러오기 — manual 이면 늘 병합해 복원, 자동이면 새 백업/안 올라간 변경이 있을 때만 */
+async function driveSyncAuto(opts){
+  opts = opts || {};
+  if(!driveConfigured()) return { ok:false, code:'noconf' };
+  if(driveBusy){
+    if(opts.manual) setDriveMsg('bad', '다른 드라이브 작업 중이에요. 잠시 뒤 다시 눌러 주세요.');
+    return { ok:false, code:'busy' };
+  }
+  driveBusy = 'load'; driveUi();
+  if(opts.manual) setDriveMsg('', '');
+  try{
+    const res = await drivePullNow();
+    if(!res || res.ok === false){
+      const code = (res && res.error === 'password') ? 'password' : 'network';
+      drive.lastErr = code; drive.connected = false; driveBusy = ''; saveDrive(); driveUi();
+      if(opts.manual){ setDriveMsg('bad', driveErrText(code)); toast('드라이브에서 불러오지 못했어요'); }
+      return { ok:false, code: code };
+    }
+    if(!res.hasBackup || !res.data){
+      driveBusy = ''; drive.connected = true; drive.lastErr = ''; saveDrive(); driveUi();
+      if(hasAnyData(normData(dataSnapshot()))) scheduleAutoPush(400);
+      if(opts.manual){ setDriveMsg('ok', '드라이브에 아직 백업이 없어요. 지금 저장을 눌러 첫 백업을 만들어요.'); toast('드라이브에 아직 백업이 없어요'); }
+      return { ok:true, noBackup:true };
+    }
+    const remoteSavedAt = Number(res.savedAt) || 0;
+    const lastSync = Number(drive.lastSyncAt) || 0;
+    const localChanged = (Number(drive.lastLocalChangeAt) || 0) > lastSync;
+    const remoteNewer = remoteSavedAt > lastSync;
+    if(!opts.manual && !remoteNewer && !localChanged){
+      driveBusy = ''; drive.connected = true; drive.lastErr = ''; saveDrive(); driveUi();
+      return { ok:true, unchanged:true };
+    }
+    const r = applyRemoteResult(res, opts);
+    driveBusy = ''; driveUi();
+    if(opts.manual){
+      setDriveMsg('ok', (r.changedLocal ? '드라이브에서 불러왔어요' : '드라이브 백업과 같은 내용이에요') + ' · ' + fmtWhen(r.remoteSavedAt));
+      if(r.changedLocal) toast('드라이브에서 불러왔어요');
+    } else if(r.changedLocal){
+      toast('드라이브 백업을 불러왔어요');
+    }
+    return Object.assign({ ok:true }, r);
+  }catch(e){
+    drive.connected = false; drive.lastErr = 'network'; driveBusy = ''; saveDrive(); driveUi();
+    if(opts.manual){ setDriveMsg('bad', driveErrText('network')); toast('드라이브에서 불러오지 못했어요'); }
+    return { ok:false, code:'network' };
+  }
+}
 
 /* ───────────────────────── 이벤트 ───────────────────────── */
 document.addEventListener('click', (e) => {
@@ -1505,6 +2201,9 @@ document.addEventListener('click', (e) => {
 
   const cb = e.target.closest('.cb');
   if(cb){ setCity(cb.dataset.city); return; }
+
+  const fc = e.target.closest('.fchip');
+  if(fc){ setFilter(fc.dataset.filter); return; }
 
   const more = e.target.closest('[data-more]');
   if(more){ toggleMore(more.dataset.more); return; }
@@ -1531,9 +2230,12 @@ document.addEventListener('click', (e) => {
   if(e.target.closest('#lb-close')){ closeLightbox(); return; }
   if(e.target.id === 'lightbox'){ closeLightbox(); return; }
   if(e.target.closest('#btn-settings')){ openSettings(); return; }
-  if(e.target.closest('#btn-key-save')){ saveKey(); return; }
+  if(e.target.closest('#btn-key-save')){ saveSettings(); return; }
   if(e.target.closest('#btn-key-del')){ onKeyDeleteClick(); return; }
   if(e.target.closest('#key-eye')){ toggleKeyEye(); return; }
+  if(e.target.closest('#drive-eye')){ toggleDriveEye(); return; }
+  if(e.target.closest('#btn-drive-save')){ onDriveSaveClick(); return; }
+  if(e.target.closest('#btn-drive-load')){ onDriveLoadClick(); return; }
   if(e.target.closest('#btn-ai')){ runAiFill(); return; }
   if(e.target.closest('#btn-go-settings')){ pendingAiAfterKey = true; openSettings(); return; }
 });
@@ -1576,7 +2278,13 @@ document.getElementById('f-photo').addEventListener('change', async (e) => {
 document.getElementById('f-tip').addEventListener('input', autoResizeTip);
 
 document.getElementById('f-key').addEventListener('keydown', (e) => {
-  if(e.key === 'Enter'){ e.preventDefault(); saveKey(); }
+  if(e.key === 'Enter'){ e.preventDefault(); saveSettings(); }
+});
+document.getElementById('f-drive-url').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){ e.preventDefault(); saveSettings(); }
+});
+document.getElementById('f-drive-pw').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){ e.preventDefault(); saveSettings(); }
 });
 
 document.addEventListener('keydown', (e) => {
@@ -1589,6 +2297,11 @@ document.addEventListener('keydown', (e) => {
 /* ───────────────────────── 시작 ───────────────────────── */
 render();
 keyStatusUi();
+driveUi();
+/* 드라이브가 설정돼 있으면 열 때 최신 백업을 조용히 확인 — 새 백업이나 안 올라간 변경이 있으면 병합·복원 */
+if(driveConfigured()){
+  setTimeout(() => { driveSyncAuto({ manual:false }); }, 500);
+}
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
