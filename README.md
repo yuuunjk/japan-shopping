@@ -13,14 +13,15 @@
   - 섹션 헤더: 도시별 지점 수(`도쿄 3곳`), 완료/전체 카운트 배지, 접기/펼치기
   - 지점 칩: 앞 2곳 + `+N`(펼치면 전 지점, `접기`로 다시 접힘)
   - 물건이 없는 섹션은 처음에 접혀 있고, 물건이 있는 섹션은 펼쳐져 열림
-- 항목 행: 구매 체크(원) · 썸네일(탭하면 사진 크게 보기) · 제품명/영문·메모/내 메모 · 가격
-- `＋ 추가`(우측 하단): 제품명 · 영문/메모 · 예상 가격 · 판매처 · 갤러리 사진(자동 리사이즈)
+- 항목 행: 구매 체크(원) · 썸네일(탭하면 사진 크게 보기) · 제품명(한국어 정확한 명칭)/일본어 공식 명칭/영문·용량/내 메모 · 가격
+- `＋ 추가`(우측 하단): 제품명 · 일본어 이름(선택) · 영문/메모 · 예상 가격 · 판매처 · 갤러리 사진(자동 리사이즈)
 - 항목 이름을 탭하면 상세 시트: 기본 항목은 정보 + `내 메모`, 직접 추가한 항목은 수정·삭제
 
 ## 데이터 구조
 
 - `index.html` 안 `DEFAULT_ITEMS` — 공식 목록(내가 캡처를 받아 추가해 푸시하는 항목)
-  - 필드: `id, cat(kaldi|donki|drug|conv|etc), name, sub, price, img, thumb`
+  - 필드: `id, cat(kaldi|donki|drug|conv|etc), name(한국어 정확한 명칭), nameJa(일본어 공식 명칭, 매장에서 찾기용), sub(영문/용량), price, img, thumb`
+  - 첫 항목: `스위츠 & 캔디 초콜릿 크림즈 (바닐라)` / `スウィーツ＆キャンディ チョコレートクリームズ（バニラ）` / `Belgian Chocolate Creams Vanilla · 100g` / `¥645`
   - 새 항목을 넣을 때: 캡처를 `assets/items/<id>.jpg`(+ `-thumb.jpg`)로 넣고 `sw.js`의 `CACHE` r번호와 `ASSETS`를 올린다
 - `BRANCHES` — 도시별 판매처 주요 지점·층수 (섹션 헤더 칩)
 - localStorage(이 기기 저장):
@@ -33,4 +34,4 @@
 ## 파일
 
 - `index.html` — 앱 본체(HTML+CSS+JS 한 파일)
-- `manifest.webmanifest`, `sw.js` (캐시 `japan-shopping-v1.0.0-r1`), 아이콘 4종, `fonts/`, `assets/items/`
+- `manifest.webmanifest`, `sw.js` (캐시 `japan-shopping-v1.0.0-r2`), 아이콘 4종, `fonts/`, `assets/items/`
