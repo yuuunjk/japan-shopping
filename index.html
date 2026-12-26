@@ -984,7 +984,9 @@ function onDeleteClick(){
    키는 사용자가 ⚙️ 설정에서 넣은 자기 키(localStorage)만 쓴다.
    2026-12 기준 새 Google AI Studio 키에서는 gemini-2.5-flash 가 404("no longer available to new users")로 막혀 있어,
    GET /v1beta/models 로 이 키가 쓸 수 있는 모델 목록을 먼저 조회해 우선순위대로 고르고,
-   404 응답이 알려 주는 대체 모델(models/gemini-…)도 다음 차례로 바로 시도한다. */
+   404 응답이 알려 주는 대체 모델(models/gemini-…)도 다음 차례로 바로 시도한다.
+   429(무료 사용 한도)는 모델·그라운딩별로 할당량이 따로라서, 그라운딩 호출이 429면 같은 모델의 그라운딩 없는 호출로,
+   그것도 429면 다음 후보 모델(flash-lite 계열 포함)로 계속 넘어가고, 전부 429일 때만 한도 안내를 띄운다. */
 const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta';
 const GEMINI_BASE = GEMINI_API + '/models/';
 /* 목록을 못 받아도 이 순서로 시도한다 — 앞일수록 우선 */
@@ -1104,12 +1106,13 @@ function aiRequest(spec, parts, key, signal){
     });
 }
 
-/* 키 오류·권한·할당량 초과는 다른 모델로 재시도해도 소용없으니 바로 알린다 */
+/* 키 오류(400·401)·권한 없음(403)은 다른 모델로 재시도해도 소용없으니 바로 알린다.
+   429(무료 사용 한도)는 모델·그라운딩별로 할당량이 따로라서 즉시 중단하지 않고 다음 시도로 넘어간다. */
 function isFatalAiError(e){
   if(!e || !e.status) return false;
   const st = e.status;
   const raw = String(e.apiMsg || '') + ' ' + String(e.apiReason || '');
-  if(st === 401 || st === 403 || st === 429) return true;
+  if(st === 401 || st === 403) return true;
   if(st === 400 && /api.?key|API_KEY|SERVICE_DISABLED|location is not supported|country/i.test(raw)) return true;
   return false;
 }
@@ -1227,12 +1230,14 @@ async function geminiFromPhoto(dataURL, key, signal){
   }
   /* 2) 후보를 순서대로: 모델마다 그라운딩 포함 → 미포함(JSON 스키마).
         404(모델 없음·새 키 차단)면 응답이 알려 주는 대체 모델(models/gemini-…)을 다음 차례로 끼워 넣고,
-        같은 모델의 그라운딩 없는 재시도는 건너뛴다. */
+        같은 모델의 그라운딩 없는 재시도는 건너뛴다.
+        429(무료 한도)는 그라운딩 포함이 429면 같은 모델의 미포함을, 그것도 429면 다음 후보 모델로 계속 넘어간다.
+        키 오류(400·401)·권한(403)만 즉시 중단한다. */
   const tried = Object.create(null);
   const hintQueue = [];
-  let lastErr = null;
+  let lastErr = null, last429 = null;
   let guard = 0;
-  while((cands.length || hintQueue.length) && guard < 20){
+  while((cands.length || hintQueue.length) && guard < 32){
     guard++;
     const model = hintQueue.length ? hintQueue.shift() : cands.shift();
     if(!model || tried[model]) continue;
@@ -1247,6 +1252,7 @@ async function geminiFromPhoto(dataURL, key, signal){
         if(e && e.name === 'AbortError') throw e;
         if(isFatalAiError(e)) throw e;
         lastErr = e;
+        if(e && e.status === 429){ last429 = e; continue; }
         if(isModelUnsupported(e)){
           const hint = geminiHintModel(e.apiMsg || e.message, model);
           if(hint && !tried[hint] && hintQueue.indexOf(hint) < 0) hintQueue.unshift(hint);
@@ -1255,7 +1261,8 @@ async function geminiFromPhoto(dataURL, key, signal){
       }
     }
   }
-  throw lastErr || aiMakeErr('unreadable');
+  /* 모든 후보가 429(또는 실패)면 마지막 429 안내(모델명 포함)를 띄운다 */
+  throw last429 || lastErr || aiMakeErr('unreadable');
 }
 
 function applyAiResult(o){
