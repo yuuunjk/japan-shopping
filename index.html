@@ -304,6 +304,66 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .btn.danger{flex:0 0 auto;padding:0 15px;background:#fff;border:1px solid #F0C4B0;color:#B8441F}
 .btn.danger.arm{background:#C1502B;border-color:#C1502B;color:#fff}
 
+/* ── 🧾 면세 팁 진입 버튼 (헤더) ── */
+.tax-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;padding:0 9px 0 7px;border-radius:99px;background:linear-gradient(180deg,#FFFFFF,#E7F4F1);border:1px solid var(--pri-edge);color:var(--pri-deep);font-size:11px;font-weight:700;letter-spacing:-.2px;line-height:1;white-space:nowrap;box-shadow:0 2px 6px rgba(45,55,50,.06);transition:transform .12s}
+.tax-btn:active{transform:scale(.94)}
+.tax-btn:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.tax-btn .emoji{font-size:12.5px;line-height:1}
+@media (max-width:359px){.tax-btn{padding:0 7px 0 6px;font-size:10.5px}.tax-btn .emoji{font-size:11.5px}}
+
+/* ── 🧾 면세 환급 팁 시트 (2026.11.01 개편) ── */
+.tax-wrap{z-index:58}
+.tx-card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:12px 12px 13px;box-shadow:0 4px 12px rgba(45,55,50,.05)}
+.tx-card + .tx-card{margin-top:9px}
+.tx-card.hero{background:linear-gradient(160deg,#EAF7F4 0%,#DCF0EB 100%);border-color:var(--pri-edge);box-shadow:0 6px 16px rgba(17,93,83,.10)}
+.tx-card.warn{background:#FFFBF2;border-color:#EFE0BD}
+.tx-card.warn .tx-h{color:#7A5200}
+.tx-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tx-tag{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:99px;background:var(--pri);color:#fff;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:0;white-space:nowrap}
+.tx-h{display:flex;align-items:center;gap:5px;font-size:14.5px;font-weight:700;color:#1E2524;letter-spacing:-.25px;line-height:1.35}
+.tx-h .emoji{font-size:14.5px;line-height:1;flex:0 0 auto}
+.tx-h .tx-sub{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:0;white-space:nowrap}
+.tx-lead{margin-top:7px;font-size:13px;font-weight:700;line-height:1.55;color:#173B35;letter-spacing:-.15px;word-break:keep-all}
+.tx-lead b{color:var(--pri-deep)}
+.tx-quick{display:flex;align-items:flex-start;gap:6px;margin-top:9px;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.8);border:1px solid rgba(28,124,111,.22);font-size:12.5px;font-weight:700;line-height:1.5;color:var(--pri-deep);word-break:keep-all}
+.tx-quick .emoji{font-size:12.5px;line-height:1.5;flex:0 0 auto}
+.tx-quick b{color:#0E4D45}
+.tx-steps{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.tx-step{display:flex;align-items:flex-start;gap:8px;padding:7px 9px 7px 8px;border-radius:11px;background:#F6F7F3;border:1px solid #ECEADF;font-size:12.5px;font-weight:500;line-height:1.5;color:#35403C;word-break:keep-all}
+.tx-step .n{flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:var(--pri);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;letter-spacing:0}
+.tx-step .s-t{flex:1;min-width:0}
+.tx-step b{font-weight:700;color:#1E2524}
+.tx-step.hot{background:#FFF7E0;border-color:#EAD48E;color:#5F4500}
+.tx-step.hot .n{background:#B8780F}
+.tx-step.hot b{color:#4D3800}
+.tx-alerts{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.tx-alert{display:flex;align-items:flex-start;gap:7px;padding:9px 10px;border-radius:12px;background:#FDEEE8;border:1px solid #F1C4B0;font-size:12.5px;line-height:1.5;word-break:keep-all;color:#8E3818}
+.tx-alert .emoji{font-size:14px;line-height:1.45;flex:0 0 auto}
+.tx-alert .a-t{flex:1;min-width:0}
+.tx-alert b{display:block;font-size:13px;font-weight:700;color:#9B3712;letter-spacing:-.2px;line-height:1.4}
+.tx-alert .a-d{display:block;margin-top:1px;font-size:12px;font-weight:500;line-height:1.5;color:#8A4A30}
+.tx-list{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:9px}
+.tx-list li{position:relative;padding-left:12px;font-size:12.5px;font-weight:500;line-height:1.5;color:#4B514D;word-break:keep-all;overflow-wrap:anywhere}
+.tx-list li::before{content:'';position:absolute;left:2px;top:.66em;width:4px;height:4px;border-radius:50%;background:#C99B45}
+.tx-list li b{font-weight:700;color:#28302D}
+.tx-method{margin-top:8px;padding:9px 10px 10px;border-radius:13px;border:1px solid var(--line);background:#FBFBF8}
+.tx-method.card{border-color:#BCDDD5;background:#F1FAF7}
+.tx-method.cash{border-color:#EBD8A3;background:#FFF9EA}
+.tx-method-h{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#1E2524;letter-spacing:-.2px;line-height:1.35}
+.tx-method-h .emoji{font-size:13.5px;line-height:1}
+.tx-method-h .cond{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:99px;font-size:10px;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:0}
+.tx-method.card .cond{background:var(--pri);color:#fff}
+.tx-method.cash .cond{background:#B8780F;color:#fff}
+.tx-method p{margin-top:5px;font-size:12.5px;font-weight:500;line-height:1.52;color:#444F4B;word-break:keep-all;overflow-wrap:anywhere}
+.tx-method p b{font-weight:700;color:#232C29}
+.tx-method p + p{margin-top:3px}
+.tx-final{display:flex;align-items:flex-start;gap:7px;margin-top:9px;padding:10px 11px;border-radius:13px;background:linear-gradient(160deg,#1C7C6F,#115D53);color:#fff;font-size:13px;font-weight:700;line-height:1.5;letter-spacing:-.15px;word-break:keep-all;box-shadow:0 5px 14px rgba(17,93,83,.22)}
+.tx-final .emoji{font-size:14px;line-height:1.45;flex:0 0 auto}
+.tx-final .f-t{flex:1;min-width:0}
+.tx-final b{color:#FFE28A}
+.tx-final .hl{color:#FFE28A;font-weight:700}
+.tx-src{margin:12px 4px 0;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.5;text-align:center;word-break:keep-all}
+
 .toast{position:fixed;left:50%;bottom:calc(84px + var(--sab));transform:translateX(-50%) translateY(8px);z-index:70;background:rgba(30,37,36,.92);color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 [hidden]{display:none !important}
@@ -319,6 +379,7 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
       </div>
       <div class="hd-tools">
         <span class="ver" id="ver">v1.2.0</span>
+        <button class="tax-btn" id="btn-tax" type="button" aria-label="일본 면세 환급 팁"><span class="emoji" aria-hidden="true">🧾</span><span>면세 팁</span></button>
         <button class="gear" id="btn-settings" type="button" aria-label="설정"><span class="emoji">⚙️</span></button>
       </div>
     </div>
@@ -509,6 +570,75 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
       <button type="button" class="btn ghost" data-setclose id="btn-set-close">닫기</button>
       <button type="button" class="btn danger" id="btn-key-del" hidden>삭제</button>
       <button type="button" class="btn pri" id="btn-key-save">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🧾 면세 환급 팁 시트 (2026.11.01 개편) -->
+<div class="sheet-wrap tax-wrap" id="tax-sheet" hidden>
+  <div class="sheet-bg" data-taxclose></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tax-title">
+    <div class="sheet-grip"></div>
+    <div class="sheet-hd">
+      <b id="tax-title"><span class="emoji">🧾</span> 일본 면세 환급 팁</b>
+      <button class="x" type="button" data-taxclose aria-label="닫기"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button>
+    </div>
+    <div class="sheet-bd" id="bd-tax">
+      <!-- 1. 핵심 변경 -->
+      <section class="tx-card hero">
+        <div class="tx-top"><span class="tx-tag">2026.11.01부터</span><span class="tx-h">매장 즉시 면세 → 공항 환급</span></div>
+        <p class="tx-lead">세금 포함 가격으로 <b>먼저 결제</b>하고, 출국할 때 <b>공항에서 환급</b>받아요. (돈키호테 등 동일)</p>
+        <p class="tx-quick"><span class="emoji" aria-hidden="true">⚡</span><span>쇼핑할 때마다 영수증을 미리 등록해 두면 공항에서는 <b>여권 스캔 3초 컷</b>!</span></p>
+      </section>
+
+      <!-- 2. 면세 환급 6단계 -->
+      <section class="tx-card">
+        <h2 class="tx-h"><span class="emoji" aria-hidden="true">👣</span> 면세 환급 6단계</h2>
+        <ol class="tx-steps">
+          <li class="tx-step"><span class="n">1</span><span class="s-t">쇼핑 후 <b>영수증 하단 바코드(QR)</b> 찍기</span></li>
+          <li class="tx-step"><span class="n">2</span><span class="s-t"><b>J-TaxRefund</b> 사이트에서 <b>여권 + 환급받을 카드 정보</b> 등록</span></li>
+          <li class="tx-step"><span class="n">3</span><span class="s-t">면세 받을 <b>항목과 금액</b> 바로 확인</span></li>
+          <li class="tx-step hot"><span class="n">4</span><span class="s-t">공항 도착 → <b>짐 부치기 전</b> 면세 키오스크로 이동</span></li>
+          <li class="tx-step"><span class="n">5</span><span class="s-t">여권 갖다 대면 <b>세관 확인 끝</b></span></li>
+          <li class="tx-step"><span class="n">6</span><span class="s-t">등록한 <b>카드로 환급 입금</b></span></li>
+        </ol>
+      </section>
+
+      <!-- 3. 꼭 알아야 할 주의점 -->
+      <section class="tx-card warn">
+        <h2 class="tx-h"><span class="emoji" aria-hidden="true">⚠️</span> 꼭 알아야 할 주의점</h2>
+        <div class="tx-alerts">
+          <div class="tx-alert"><span class="emoji" aria-hidden="true">✈️</span><span class="a-t"><b>반드시 짐 부치기 전에!</b><span class="a-d">면세 기계·카운터가 체크인 카운터 쪽에 있어요. 캐리어를 먼저 부치면 세관 확인을 받을 수 없어요.</span></span></div>
+          <div class="tx-alert"><span class="emoji" aria-hidden="true">🧾</span><span class="a-t"><b>영수증 꼭 보관!</b><span class="a-d">세관에서 물건 확인을 요청할 수 있어요. 면세품은 꺼내기 쉬운 곳에 챙기세요.</span></span></div>
+          <div class="tx-alert"><span class="emoji" aria-hidden="true">🚫</span><span class="a-t"><b>일본 안에서 먹거나 쓰면 환급 불가</b><span class="a-d">과자·화장품을 뜯어서 사용하면 안 돼요.</span></span></div>
+        </div>
+        <ul class="tx-list">
+          <li>구매일로부터 <b>90일 이내</b> 출국해야 해요.</li>
+          <li>한 매장에서 <b>하루 5,000엔(세금 제외) 이상</b> 구매하면 면세 대상이에요.</li>
+          <li>환급 수수료·입금 시기는 <b>매장마다 다르니</b> 결제할 때 한 번 확인하세요.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 환급 수단별 팁 -->
+      <section class="tx-card">
+        <h2 class="tx-h"><span class="emoji" aria-hidden="true">💳</span> 환급 수단별 팁 <span class="tx-sub">카드 vs 현금</span></h2>
+        <div class="tx-method card">
+          <div class="tx-method-h"><span class="emoji" aria-hidden="true">💳</span> 카드 환급 <span class="cond">수수료 절약</span></div>
+          <p>트래블월렛 카드번호를 등록하면 앱에 <b>'결제 취소'로 재충전</b>돼요. (엔화·달러, 시간 다소 소요)</p>
+          <p>단, 돈키호테 직원 안내상 충전식 카드보다 <b>신용카드 결제</b>가 더 안전해요.</p>
+          <p>돈키호테는 <b>카드 환급 수수료 0원</b>!</p>
+        </div>
+        <div class="tx-method cash">
+          <div class="tx-method-h"><span class="emoji" aria-hidden="true">💴</span> 공항 현금 환급 <span class="cond">즉시 수령</span></div>
+          <p>환급 수단에서 <b>'공항 현금'</b> 선택 → 세관 확인 후 전용 카운터·기계에서 <b>엔화로 수령</b>.</p>
+          <p>단, <b>현금은 수수료 발생</b>! 매장(환급회사)에 따라 현금 불가한 곳도 있고, 환급 카운터가 <b>출국심사 안쪽</b>에 있는 공항도 있어요.</p>
+        </div>
+        <p class="tx-final"><span class="emoji" aria-hidden="true">💡</span><span class="f-t"><b>핵심 팁</b> · 공항 가서 하면 늦어요!<br>쇼핑할 때마다 <span class="hl">영수증 바코드 미리 등록</span>해 두세요.</span></p>
+      </section>
+      <p class="tx-src">출처 참고: 2026.11.01 개편 일본 사후 면세 환급 안내 · 니가타 공항 이용 후기(@ttasa_roi) 기준이라 매장·공항마다 다를 수 있어요.</p>
+    </div>
+    <div class="sheet-ft">
+      <button type="button" class="btn ghost" data-taxclose id="btn-tax-close">닫기</button>
     </div>
   </div>
 </div>
@@ -1045,7 +1175,7 @@ function toggleCheck(id){
 }
 
 function syncScrollLock(){
-  const locked = !document.getElementById('sheet').hidden || !document.getElementById('lightbox').hidden || !document.getElementById('set-sheet').hidden;
+  const locked = !document.getElementById('sheet').hidden || !document.getElementById('lightbox').hidden || !document.getElementById('set-sheet').hidden || !document.getElementById('tax-sheet').hidden;
   document.body.style.overflow = locked ? 'hidden' : '';
 }
 
@@ -1835,6 +1965,21 @@ function openSettings(){
   const sc = document.querySelector('#set-sheet .sheet');
   if(sc) sc.scrollTop = 0;
 }
+/* 🧾 면세 환급 팁 시트 */
+function openTax(){
+  const sh = document.getElementById('tax-sheet');
+  if(!sh) return;
+  sh.hidden = false;
+  syncScrollLock();
+  const sc = sh.querySelector('.sheet');
+  if(sc) sc.scrollTop = 0;
+}
+function closeTax(){
+  const sh = document.getElementById('tax-sheet');
+  if(!sh) return;
+  sh.hidden = true;
+  syncScrollLock();
+}
 function closeSettings(){
   document.getElementById('set-sheet').hidden = true;
   resetKeyDel();
@@ -2398,6 +2543,9 @@ document.addEventListener('click', (e) => {
   const setCloseEl = e.target.closest('[data-setclose]');
   if(setCloseEl){ closeSettings(); return; }
 
+  if(e.target.closest('[data-taxclose]')){ closeTax(); return; }
+  if(e.target.closest('#btn-tax')){ openTax(); return; }
+
   const setCityBtn = e.target.closest('.cseg');
   if(setCityBtn){ setCity(setCityBtn.dataset.setcity); return; }
 
@@ -2510,6 +2658,7 @@ document.getElementById('s-hotel-fukuoka').addEventListener('input', () => syncH
 document.addEventListener('keydown', (e) => {
   if(e.key !== 'Escape') return;
   if(!document.getElementById('lightbox').hidden){ closeLightbox(); return; }
+  if(!document.getElementById('tax-sheet').hidden){ closeTax(); return; }
   if(!document.getElementById('set-sheet').hidden){ closeSettings(); return; }
   if(!sheetEl.hidden){ closeSheet(); }
 });
