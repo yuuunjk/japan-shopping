@@ -364,6 +364,30 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
 .tx-final .hl{color:#FFE28A;font-weight:700}
 .tx-src{margin:12px 4px 0;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.5;text-align:center;word-break:keep-all}
 
+/* ── 💱 원화 가격 보조 표기 (r5) ── */
+.p-sum{display:flex;align-items:baseline;gap:6px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);min-width:0}
+.ps-lab{font-size:11px;font-weight:700;color:#6B746F;flex:0 0 auto;letter-spacing:-.1px}
+.ps-jpy{font-size:14.5px;font-weight:700;color:#222827;letter-spacing:.2px;margin-left:auto;white-space:nowrap}
+.ps-krw{font-size:12px;font-weight:700;color:var(--pri-deep);white-space:nowrap;flex:0 0 auto;letter-spacing:-.1px}
+.rate-line{display:flex;align-items:center;gap:4px;width:fit-content;max-width:100%;margin-top:5px;padding:0;font-size:10.5px;font-weight:700;color:var(--mut);line-height:1.4;letter-spacing:-.1px;text-align:left;white-space:nowrap}
+.rate-line .emoji{font-size:10.5px;line-height:1;flex:0 0 auto}
+.rate-line:active{color:var(--pri-deep)}
+.rate-line:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:4px}
+
+.prc{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:0 0 auto;text-align:right}
+.krw{font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap;letter-spacing:-.1px;line-height:1.25}
+.item.done .krw{color:#A6AFAB}
+
+.sec-sum{display:flex;align-items:baseline;justify-content:flex-end;gap:5px;margin-top:0;padding:7px 1px 8px;border-top:1px dashed var(--edge)}
+.ss-lab{font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:-.1px}
+.sec-sum b{font-size:12.5px;font-weight:700;color:#222827;letter-spacing:.2px;white-space:nowrap}
+.ss-krw{font-size:10.5px;font-weight:700;color:var(--pri-deep);white-space:nowrap;letter-spacing:-.1px}
+
+.d-krw{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap;letter-spacing:-.1px}
+
+.price-prev{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:12px;font-weight:700;color:var(--pri-deep);line-height:1.4;letter-spacing:-.1px}
+.price-prev .pp-rate{font-size:10.5px;font-weight:500;color:var(--mut);letter-spacing:-.1px}
+
 .toast{position:fixed;left:50%;bottom:calc(84px + var(--sab));transform:translateX(-50%) translateY(8px);z-index:70;background:rgba(30,37,36,.92);color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 [hidden]{display:none !important}
@@ -396,6 +420,12 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
         <span class="p-val"><b id="p-num">0/1</b>완료</span>
       </div>
       <div class="segs" id="segs"></div>
+      <div class="p-sum" id="p-sum" hidden>
+        <span class="ps-lab">예상 합계</span>
+        <span class="ps-jpy" id="ps-jpy">¥0</span>
+        <span class="ps-krw" id="ps-krw">약 0원</span>
+      </div>
+      <button class="rate-line" id="rate-line" type="button" aria-label="원화 환율 설정 열기"><span class="emoji" aria-hidden="true">💱</span><span id="rate-text">100엔 = 825원 · 기본 환율</span></button>
     </div>
 
     <div class="fchips" role="tablist" aria-label="보기 필터">
@@ -455,6 +485,7 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
       <label class="fld"><span class="lab">일본어 이름 <i class="opt">선택</i></span><input type="text" id="f-ja" lang="ja" placeholder="예: ブラックサンダー ミニ" autocomplete="off" enterkeyhint="next"></label>
       <label class="fld"><span class="lab">영문/메모 <i class="opt">선택</i></span><input type="text" id="f-sub" placeholder="예: Black Thunder Mini · 30 pcs" autocomplete="off" enterkeyhint="next"></label>
       <label class="fld"><span class="lab">예상 가격 <i class="opt">선택</i></span><input type="text" id="f-price" inputmode="numeric" placeholder="예: 645 (¥로 바꿔 표시해요)" autocomplete="off" enterkeyhint="done"></label>
+      <p class="price-prev" id="price-prev" aria-live="polite" hidden></p>
       <div class="fld"><span class="lab">판매처 <i class="req">필수</i></span><div class="catchips" id="catchips"></div></div>
       <label class="fld"><span class="lab">구매 팁 <i class="opt">선택</i></span><textarea id="f-tip" rows="2" placeholder="예: 칼디가 돈키호테보다 조금 저렴해요" enterkeyhint="done"></textarea></label>
     </div>
@@ -467,7 +498,7 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
           <b id="d-name"></b>
           <span class="d-ja" id="d-ja" lang="ja"></span>
           <span class="d-sub" id="d-sub"></span>
-          <div class="d-row"><span class="d-price" id="d-price"></span><span class="d-cat" id="d-cat"></span></div>
+          <div class="d-row"><span class="d-price" id="d-price"></span><span class="d-krw" id="d-krw" hidden></span><span class="d-cat" id="d-cat"></span></div>
         </div>
       </div>
       <p class="d-tip" id="d-tip" hidden><span class="emoji" aria-hidden="true">💡</span><span id="d-tip-t"></span></p>
@@ -526,6 +557,21 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.55px;line-height:1.22;margin-
         </div>
         <p class="hotel-note">체인이 여러 곳이면 지점명이나 주소를 적어 주세요 (예: 미츠이 가든 호텔 하카타)</p>
       </div>
+
+      <hr class="set-div">
+      <div class="drv-hd rate-hd" id="rate-sec">
+        <span class="lab2"><span class="emoji">💱</span>엔화 → 원화 환율</span>
+        <span class="ks-pill" id="rate-pill"><i></i><span id="rate-pill-t">기본값</span></span>
+      </div>
+      <p class="set-hint rate-hint">가격 옆에 <b>약 ○○원</b>을 조용히 함께 보여줘요. 100엔당 원을 직접 넣거나 비워 두면 오늘 환율을 자동으로 가져와요.</p>
+      <div class="fld">
+        <label class="lab" for="s-rate">100엔당 원 <i class="opt">선택 · 비워두면 오늘 환율 자동</i></label>
+        <div class="key-row">
+          <input type="text" id="s-rate" inputmode="decimal" placeholder="예: 824" autocomplete="off" enterkeyhint="done">
+          <button type="button" class="key-eye" id="btn-rate-refresh">오늘 환율</button>
+        </div>
+      </div>
+      <p class="drv-meta" id="rate-meta">100엔 = 825원 · 기본 기준 환율</p>
 
       <hr class="set-div">
       <div class="key-status">
@@ -658,6 +704,10 @@ const LS_DRIVE   = 'jp_shop_drive_v1';     // ☁️ 구글 드라이브 자동 
 const LS_CITY    = 'jp_shop_city_v1';      // 'tokyo' | 'fukuoka' — 여행 지역(설정에서 고르고 영구 저장 · r3)
 const SS_OPEN    = 'jp_shop_open_v1';      // 이번 창에서 펼친/접은 섹션
 const SS_FILTER  = 'jp_shop_filter_v1';    // 이번 창에서 고른 보기 필터(새로 열면 전체)
+const LS_RATE    = 'jp_shop_rate_v1';      // 💱 자동으로 가져온 환율 캐시 { rate100, date, src, at } (r5)
+const LS_RATE_MANUAL = 'jp_shop_rate_manual_v1'; // 💱 직접 입력한 100엔당 원 (r5)
+const RATE_DEFAULT = 825;                  // 💱 내장 기준 환율 — 100엔 = 825원 (오프라인 폴백 · r5)
+const RATE_TTL = 6 * 3600 * 1000;          // 💱 오늘 환율을 다시 가져오는 간격 6시간
 
 const CITIES = { tokyo:{name:'도쿄', ja:'東京', emoji:'🗼'}, fukuoka:{name:'후쿠오카', ja:'福岡', emoji:'🍜'} };
 function normCity(c){ return CITIES[c] ? c : 'tokyo'; }
@@ -905,6 +955,149 @@ let hotels = normHotels(loadJSON(LS_HOTELS, {}));
 function saveHotels(){ return saveJSON(LS_HOTELS, hotels); }
 function hotelFor(city){ return normHotel(hotels[city]); }
 
+/* ── 💱 엔화 → 원화 환율 (r5)
+   우선순위: 직접 입력(rateManual) → 오늘 환율 자동(open.er-api.com → jsdelivr currency-api) → localStorage 캐시 → 내장 기준(RATE_DEFAULT).
+   오프라인에서도 캐시·내장 기준으로 '약 ○○원'이 그대로 보인다. */
+function validRate100(n){ n = Number(n); return isFinite(n) && n >= 50 && n <= 50000; }
+let rateCache = loadJSON(LS_RATE, null);
+if(!rateCache || typeof rateCache !== 'object' || !validRate100(rateCache.rate100)) rateCache = null;
+if(rateCache) rateCache.rate100 = Number(rateCache.rate100);
+function loadManualRate(){
+  try{ const v = parseFloat(localStorage.getItem(LS_RATE_MANUAL) || ''); return validRate100(v) ? v : 0; }catch(e){ return 0; }
+}
+let rateManual = loadManualRate();   // 0 = 자동
+function saveManualRate(v){
+  rateManual = validRate100(v) ? Number(v) : 0;
+  try{ if(rateManual) localStorage.setItem(LS_RATE_MANUAL, String(rateManual)); else localStorage.removeItem(LS_RATE_MANUAL); }catch(e){}
+}
+function activeRate100(){ return rateManual || (rateCache ? rateCache.rate100 : RATE_DEFAULT); }
+/* 엔화 금액(정규화 전 문자열도 허용) → 숫자. ¥·円·JPY 표시가 없으면 0 (문자 메모를 가격으로 오해하지 않게) */
+function parseJpy(v){
+  const s = String(v == null ? '' : v).replace(/[￥]/g, '¥').replace(/\s+/g, '');
+  if(!s) return 0;
+  if(!(/[¥円]|JPY/i.test(s) || /^[0-9][0-9,]*(?:\.[0-9]+)?$/.test(s))) return 0;
+  const m = s.match(/([0-9][0-9,]*(?:\.[0-9]+)?)/);
+  if(!m) return 0;
+  const n = parseFloat(m[1].replace(/,/g, ''));
+  return (isFinite(n) && n > 0) ? n : 0;
+}
+function krwWon(jpy){
+  const won = jpy * activeRate100() / 100;
+  if(jpy >= 10000) return Math.round(won / 100) * 100;
+  return Math.round(won / 10) * 10;
+}
+function krwText(jpy){ return '약 ' + krwWon(jpy).toLocaleString('en-US') + '원'; }
+function fmtJpy(n){ return '¥' + Math.round(n).toLocaleString('en-US'); }
+function rateLabel(r){ return '100엔 = ' + Math.round(r || activeRate100()).toLocaleString('en-US') + '원'; }
+function fmtRateDate(d){
+  const m = String(d || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(m) return Number(m[2]) + '-' + Number(m[3]) + ' 기준';
+  const dt = new Date(d);
+  if(isNaN(dt.getTime())) return '';
+  return (dt.getMonth() + 1) + '-' + dt.getDate() + ' 기준';
+}
+function rateSourceText(){
+  if(rateManual) return '직접 입력';
+  if(rateCache) return (rateCache.src === 'er-api' || rateCache.src === 'jsdelivr') ? '오늘 환율' : '저장된 환율';
+  return '기본값';
+}
+function rateMetaText(){
+  if(rateManual) return rateLabel(rateManual) + ' · 직접 입력한 환율을 쓰고 있어요';
+  if(rateCache){
+    const d = rateCache.date ? (' · ' + fmtRateDate(rateCache.date)) : '';
+    return rateLabel(rateCache.rate100) + d + ' · 오늘 환율을 자동으로 가져왔어요';
+  }
+  return rateLabel(RATE_DEFAULT) + ' · 기본 기준 환율 (인터넷에 연결되면 오늘 환율을 가져와요)';
+}
+function syncRateUi(){
+  const r = activeRate100();
+  const rt = document.getElementById('rate-text');
+  if(rt){
+    const suffix = rateManual ? '직접 입력' : (rateCache ? '오늘 환율' : '기본 환율');
+    rt.textContent = rateLabel(r) + ' · ' + suffix;
+  }
+  const pill = document.getElementById('rate-pill');
+  const pt = document.getElementById('rate-pill-t');
+  if(pill && pt){
+    pt.textContent = rateSourceText();
+    pill.classList.toggle('on', !!rateManual || !!rateCache);
+  }
+  const meta = document.getElementById('rate-meta');
+  if(meta) meta.textContent = rateMetaText();
+  const inp = document.getElementById('s-rate');
+  if(inp && !inp.value) inp.placeholder = '예: ' + Math.round(r);
+}
+function syncRateSettingsInputs(){
+  const inp = document.getElementById('s-rate');
+  if(inp){
+    inp.value = rateManual ? String(Math.round(rateManual * 100) / 100) : '';
+    inp.placeholder = '예: ' + Math.round(activeRate100());
+  }
+  syncRateUi();
+}
+async function fetchJsonTimed(url, ms){
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = setTimeout(() => { if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, ms || 6000);
+  try{
+    const res = await fetch(url, ctrl ? { cache:'no-store', signal: ctrl.signal } : { cache:'no-store' });
+    if(!res || !res.ok) throw new Error('http ' + (res && res.status));
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+/* 무료 공개 환율 API — open.er-api.com 우선, 실패하면 jsdelivr @fawazahmed0/currency-api 폴백 */
+async function fetchRateOnline(){
+  try{
+    const j = await fetchJsonTimed('https://open.er-api.com/v6/latest/JPY', 6000);
+    const krw = j && j.rates ? Number(j.rates.KRW) : 0;
+    if(j && j.result === 'success' && krw > 0 && validRate100(krw * 100)){
+      const unix = Number(j.time_last_update_unix) || 0;
+      const date = unix ? new Date(unix * 1000).toISOString().slice(0, 10) : '';
+      return { rate100: Math.round(krw * 10000) / 100, date: date, src: 'er-api', at: Date.now() };
+    }
+  }catch(e){}
+  try{
+    const j = await fetchJsonTimed('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.json', 6000);
+    const krw = j && j.jpy ? Number(j.jpy.krw) : 0;
+    if(krw > 0 && validRate100(krw * 100)){
+      return { rate100: Math.round(krw * 10000) / 100, date: j.date || '', src: 'jsdelivr', at: Date.now() };
+    }
+  }catch(e){}
+  return null;
+}
+let rateFetching = null;
+async function refreshRateOnline(manual){
+  if(rateFetching) return rateFetching;
+  rateFetching = (async () => {
+    const got = await fetchRateOnline();
+    if(got){
+      rateCache = got;
+      saveJSON(LS_RATE, rateCache);
+      syncRateUi();
+      render();
+      refreshOpenSheet();
+      return got;
+    }
+    return null;
+  })();
+  try{ return await rateFetching; } finally { rateFetching = null; }
+}
+async function onRateRefreshClick(){
+  const btn = document.getElementById('btn-rate-refresh');
+  if(btn && btn.disabled) return;
+  if(btn) btn.disabled = true;
+  const got = await refreshRateOnline(true);
+  if(got){
+    saveManualRate(0);
+    syncRateSettingsInputs();
+    render();
+    refreshOpenSheet();
+    toast(rateLabel(got.rate100) + ' 오늘 환율을 불러왔어요');
+  } else {
+    toast('환율을 불러오지 못했어요 · 저장된 환율로 보여줘요');
+  }
+  if(btn) btn.disabled = false;
+}
+
 function loadOpenOverride(){
   try{ const v = JSON.parse(ssGet(SS_OPEN) || '{}'); return (v && typeof v === 'object') ? v : {}; }catch(e){ return {}; }
 }
@@ -988,7 +1181,10 @@ function renderItem(it){
   const thumb = it.img
     ? '<button class="thumb" type="button" data-photo="' + esc(it.id) + '" aria-label="' + esc(it.name) + ' 사진 크게 보기"><img src="' + esc(it.thumb || it.img) + '" alt="" loading="lazy"></button>'
     : '<span class="thumb ph" aria-hidden="true"><span class="emoji">' + catEmoji + '</span></span>';
-  const price = it.price ? '<span class="price">' + esc(it.price) + '</span>' : '';
+  const jpy = parseJpy(it.price);
+  const price = it.price
+    ? '<span class="prc"><span class="price">' + esc(it.price) + '</span>' + (jpy ? '<span class="krw">' + esc(krwText(jpy)) + '</span>' : '') + '</span>'
+    : '';
   return '<li class="item' + (done ? ' done' : '') + '" data-id="' + esc(it.id) + '">' +
     '<div class="it-main">' +
       '<button class="chk' + (done ? ' on' : '') + '" type="button" data-toggle="' + esc(it.id) + '" role="checkbox" aria-checked="' + done + '" aria-label="' + esc(it.name) + ' 구매 완료">' + CHECK_SVG + '</button>' +
@@ -1036,6 +1232,10 @@ function renderSection(cat){
   const body = items.length
     ? '<ul class="list">' + items.map(renderItem).join('') + '</ul>'
     : '<div class="empty-hint"><span class="emoji">📷</span><span>아직 담긴 제품이 없어요 · 캡처를 보내면 여기에 정리돼요</span></div>';
+  const subJpy = items.reduce((s, it) => s + parseJpy(it.price), 0);
+  const subSum = subJpy
+    ? '<div class="sec-sum"><span class="ss-lab">소계</span><b>' + esc(fmtJpy(subJpy)) + '</b><span class="ss-krw">' + esc(krwText(subJpy)) + '</span></div>'
+    : '';
 
   return '<section class="sec' + (open ? '' : ' collapsed') + '" data-cat="' + cat + '">' +
     '<button class="sec-h" type="button" data-sec="' + cat + '" aria-expanded="' + open + '">' +
@@ -1044,7 +1244,7 @@ function renderSection(cat){
       '<span class="cnt' + (allCat.length && doneCat === allCat.length ? ' all' : '') + '">' + cntTxt + '</span>' +
       '<svg class="chev" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.2l4 4 4-4"/></svg>' +
     '</button>' +
-    '<div class="sec-b"><div class="bchips">' + chips + '</div>' + body + '</div>' +
+    '<div class="sec-b"><div class="bchips">' + chips + '</div>' + body + subSum + '</div>' +
   '</section>';
 }
 
@@ -1071,6 +1271,18 @@ function render(){
   const fcAll = document.getElementById('fc-all'); if(fcAll) fcAll.textContent = String(total);
   const fcTodo = document.getElementById('fc-todo'); if(fcTodo) fcTodo.textContent = String(total - doneAll);
   const fcDone = document.getElementById('fc-done'); if(fcDone) fcDone.textContent = String(doneAll);
+
+  /* 💱 전체 예상 합계 + 원화 환산 */
+  const pSum = document.getElementById('p-sum');
+  if(pSum){
+    const totalJpy = items.reduce((s, it) => s + parseJpy(it.price), 0);
+    pSum.hidden = !totalJpy;
+    if(totalJpy){
+      document.getElementById('ps-jpy').textContent = fmtJpy(totalJpy);
+      document.getElementById('ps-krw').textContent = krwText(totalJpy);
+    }
+  }
+  syncRateUi();
 
   let html;
   if(state.filter === 'all'){
@@ -1188,7 +1400,8 @@ function showLightbox(src, name, ja, sub, price){
   document.getElementById('lb-ja').textContent = ja || '';
   document.getElementById('lb-ja').hidden = !ja;
   document.getElementById('lb-sub').textContent = sub || '';
-  document.getElementById('lb-price').textContent = price || '';
+  const lbJpy = parseJpy(price);
+  document.getElementById('lb-price').textContent = (price || '') + (lbJpy ? ' · ' + krwText(lbJpy) : '');
   document.getElementById('lightbox').hidden = false;
   syncScrollLock();
 }
@@ -1201,6 +1414,34 @@ function closeLightbox(){
   document.getElementById('lightbox').hidden = true;
   document.getElementById('lb-img').removeAttribute('src');
   syncScrollLock();
+}
+
+/* ── 💱 원화 가격 미리보기·상세 가격 ── */
+function updatePricePreview(){
+  const el = document.getElementById('price-prev');
+  if(!el) return;
+  if(sheetEl && !sheetEl.hidden && sheetMode !== 'add' && sheetMode !== 'edit'){ el.hidden = true; return; }
+  const inp = document.getElementById('f-price');
+  const jpy = parseJpy(inp ? inp.value : '');
+  if(!jpy){ el.hidden = true; el.textContent = ''; return; }
+  el.innerHTML = '<span class="pp-krw">💱 ' + esc(krwText(jpy)) + '</span><span class="pp-rate">' + esc(rateLabel()) + '</span>';
+  el.hidden = false;
+}
+function setDetailPrice(item){
+  const jpy = parseJpy(item.price);
+  document.getElementById('d-price').textContent = item.price || '';
+  const dk = document.getElementById('d-krw');
+  if(dk){
+    dk.hidden = !jpy;
+    dk.textContent = jpy ? krwText(jpy) : '';
+  }
+}
+function refreshOpenSheet(){
+  updatePricePreview();
+  if(sheetEl && !sheetEl.hidden && sheetMode === 'memo' && editId){
+    const it = findItem(editId);
+    if(it) setDetailPrice(it);
+  }
 }
 
 /* ── 시트(추가/수정/메모) ── */
@@ -1319,7 +1560,7 @@ function openSheet(mode, id){
     document.getElementById('d-ja').textContent = item.nameJa || '';
     document.getElementById('d-ja').hidden = !item.nameJa;
     document.getElementById('d-sub').textContent = item.sub || '';
-    document.getElementById('d-price').textContent = item.price || '';
+    setDetailPrice(item);
     document.getElementById('d-cat').textContent = CATS[normCat(item.cat)].emoji + ' ' + CATS[normCat(item.cat)].name;
     const dTip = (item.tip || '').trim();
     document.getElementById('d-tip').hidden = !dTip;
@@ -1343,6 +1584,7 @@ function openSheet(mode, id){
   sheetEl.hidden = false;
   syncScrollLock();
   autoResizeTip();
+  updatePricePreview();
   const scroller = sheetEl.querySelector('.sheet');
   if(scroller) scroller.scrollTop = 0;
 }
@@ -1811,6 +2053,7 @@ function applyAiResult(o){
   setField('f-sub', sub);
   setField('f-price', price);
   setField('f-tip', tip);
+  updatePricePreview();
   if(ORDER.indexOf(cat) >= 0 && CATS[cat]){ formCat = cat; renderCatchips(); filled++; }
   return filled;
 }
@@ -1943,6 +2186,7 @@ function openSettings(){
   setDriveMsg('', '');
   syncHotelInputs();
   syncSettingsCity();
+  syncRateSettingsInputs();
   const inp = document.getElementById('f-key');
   inp.value = '';
   inp.type = 'password';
@@ -2010,6 +2254,28 @@ async function saveSettings(){
     keyStatusUi();
   }
   const beforeUrl = drive.url;
+  /* 💱 기준 환율 직접 입력 — 비워 두면 오늘 환율(자동) */
+  const rateInp = document.getElementById('s-rate');
+  if(rateInp){
+    const raw = String(rateInp.value || '').replace(/[,\s원엔]/g, '');
+    let rateVal = 0;
+    if(raw){
+      const v = Number(raw);
+      if(!isFinite(v) || v < 50 || v > 50000){ setKeyErr('환율은 100엔당 원 단위 숫자로 넣어 주세요 (예: 824).'); rateInp.focus(); return; }
+      rateVal = v;
+    }
+    const prevRate = rateManual;
+    if(rateVal !== prevRate){
+      saveManualRate(rateVal);
+      syncRateSettingsInputs();
+      render();
+      refreshOpenSheet();
+      if(!rateManual){
+        const stale = !rateCache || !rateCache.at || (Date.now() - Number(rateCache.at) > RATE_TTL);
+        if(stale) refreshRateOnline(false).catch(() => {});
+      }
+    }
+  }
   const r = commitDriveFields();
   if(!r.ok){ setKeyErr(r.err); const u = document.getElementById('f-drive-url'); if(u) u.focus(); return; }
   /* 🏨 호텔 위치 저장 — 바뀌면 카드의 '🏨 호텔 근처' 칩을 다시 그리고 드라이브 자동 백업 */
@@ -2546,6 +2812,14 @@ document.addEventListener('click', (e) => {
   if(e.target.closest('[data-taxclose]')){ closeTax(); return; }
   if(e.target.closest('#btn-tax')){ openTax(); return; }
 
+  if(e.target.closest('#rate-line')){
+    openSettings();
+    const rs = document.getElementById('rate-sec');
+    if(rs && rs.scrollIntoView) rs.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if(e.target.closest('#btn-rate-refresh')){ onRateRefreshClick(); return; }
+
   const setCityBtn = e.target.closest('.cseg');
   if(setCityBtn){ setCity(setCityBtn.dataset.setcity); return; }
 
@@ -2636,6 +2910,10 @@ document.getElementById('f-photo').addEventListener('change', async (e) => {
 });
 
 document.getElementById('f-tip').addEventListener('input', autoResizeTip);
+document.getElementById('f-price').addEventListener('input', updatePricePreview);
+document.getElementById('s-rate').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){ e.preventDefault(); saveSettings(); }
+});
 
 document.getElementById('f-key').addEventListener('keydown', (e) => {
   if(e.key === 'Enter'){ e.preventDefault(); saveSettings(); }
@@ -2667,6 +2945,10 @@ document.addEventListener('keydown', (e) => {
 render();
 keyStatusUi();
 driveUi();
+syncRateUi();
+/* 💱 오늘 환율 — 캐시가 없거나 6시간 넘었으면 열 때 조용히 최신 환율을 가져온다 (실패해도 캐시·내장 기준으로 동작) */
+const rateStale = !rateCache || !rateCache.at || (Date.now() - Number(rateCache.at) > RATE_TTL);
+if(rateStale && !rateManual) setTimeout(() => { refreshRateOnline(false).catch(() => {}); }, 250);
 /* 드라이브가 설정돼 있으면 열 때 최신 백업을 조용히 확인 — 새 백업이나 안 올라간 변경이 있으면 병합·복원 */
 if(driveConfigured()){
   setTimeout(() => { driveSyncAuto({ manual:false }); }, 500);
